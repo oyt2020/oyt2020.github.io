@@ -685,6 +685,13 @@ p {
   overflow-wrap: anywhere;
 }
 
+.stack-note {
+  margin: -7px 0 12px;
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
 .badge-list {
   display: flex;
   flex-wrap: wrap;

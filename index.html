@@ -73,7 +73,7 @@
             </h1>
             <p class="hero-role">Platform Engineer</p>
             <p class="hero-description">
-              클라우드 인프라 자동화와 관측 체계를 바탕으로 더 나은 개발 환경과 안정적인 서비스를 만듭니다.
+              클라우드 인프라를 자동화하고 관측 가능한 운영 환경을 구축해, 개발자가 안정적으로 서비스를 전달할 수 있도록 돕습니다.
             </p>
 
             <div class="hero-actions" aria-label="주요 링크">
@@ -136,13 +136,13 @@
             <div class="terminal-body">
               <p><span class="terminal-prompt">$</span> kubectl get platform</p>
               <div class="terminal-table" role="presentation">
-                <span>COMPONENT</span><span>STATUS</span><span>MODE</span>
-                <strong>infrastructure</strong><em>Healthy</em><span>IaC</span>
-                <strong>delivery</strong><em>Automated</em><span>CI/CD</span>
-                <strong>observability</strong><em>Ready</em><span>SLO</span>
-                <strong>developer-xp</strong><em>Improving</em><span>Self-service</span>
+                <span>COMPONENT</span><span>STATUS</span><span>SCOPE</span>
+                <strong>infrastructure</strong><em>Configured</em><span>Kubernetes</span>
+                <strong>delivery</strong><em>Automated</em><span>GitOps</span>
+                <strong>observability</strong><em>Connected</em><span>Metrics</span>
+                <strong>incidents</strong><em>Verified</em><span>Evidence</span>
               </div>
-              <p class="terminal-result"><span aria-hidden="true">✓</span> All systems operational</p>
+              <p class="terminal-result"><span aria-hidden="true">✓</span> Project evidence documented</p>
               <p><span class="terminal-prompt">$</span> <span class="cursor" aria-hidden="true"></span></p>
             </div>
           </div>
@@ -157,12 +157,12 @@
           </div>
           <div class="about-copy">
             <p class="lead">
-              안정적인 인프라와 반복 가능한 자동화를 통해 동료 개발자가 개발에 온전히 집중할 수 있는 환경을 만드는 플랫폼 엔지니어 오용택입니다.
+              반복 가능한 배포와 관측 가능한 시스템을 구축해, 동료 개발자가 제품 개발에 집중할 수 있는 환경을 만드는 플랫폼 엔지니어 오용택입니다.
             </p>
             <p>
-              선언적인 인프라(IaC), 일관된 GitOps 배포 파이프라인, 관측 가능한 시스템을 기반으로 운영 복잡도를 낮추고
-              Developer Experience를 개선하는 데 집중합니다. 기술을 단순 도입하기보다 문제의 본질을 정의하고,
-              측정 가능한 결과로 연결하는 엔지니어링 과정을 중요하게 생각합니다.
+              선언적 인프라 구성과 GitOps 배포 파이프라인, 관측 가능한 시스템을 바탕으로 운영 복잡도를 낮추는 데
+              관심이 있습니다. 기술 자체보다 문제를 정의하고, 데이터로 원인을 좁혀, 재현 가능한 운영 방식으로
+              연결하는 과정을 중요하게 생각합니다.
             </p>
             <div class="principles" aria-label="엔지니어링 원칙">
               <span>반복 작업의 자동화</span>
@@ -197,8 +197,9 @@
             </article>
             <article class="stack-card">
               <span class="stack-number">03</span>
-              <h3>Infrastructure as Code</h3>
-              <div class="badge-list"><span>Terraform</span></div>
+              <h3>인프라 자동화</h3>
+              <p class="stack-note">학습 및 개인 실습</p>
+              <div class="badge-list"><span>Terraform</span><span>Ansible</span></div>
             </article>
             <article class="stack-card">
               <span class="stack-number">04</span>
@@ -245,26 +246,26 @@
               <div class="project-summary">
                 <div class="project-kicker"><span>01</span><span>Infrastructure / DevOps</span></div>
                 <h3>FILMA — Cloud-Native Recommendation Platform</h3>
-                <p>멀티 페르소나 영화 추천 서비스를 안정적으로 배포하고 운영하기 위해 Kakao Cloud 기반 Kubernetes 인프라, GitOps CI/CD, Observability 환경을 구축한 부트캠프 최종 프로젝트</p>
+                <p>멀티 페르소나 영화 추천 서비스를 안정적으로 배포·운영하기 위해 Kakao Cloud 기반 Kubernetes 인프라와 GitOps 배포 파이프라인, 관측 환경을 구축한 부트캠프 최종 프로젝트입니다.</p>
                 <div class="badge-list">
                   <span>Kakao Cloud</span><span>Kubernetes</span><span>Helm</span><span>Argo CD</span>
                   <span>GitHub Actions</span><span>Prometheus</span><span>Grafana</span>
                 </div>
                 <div class="project-links">
-                  <a href="https://github.com/kakao4-KAKAMU/kakamu_helm" target="_blank" rel="noopener noreferrer">Helm repository <span aria-hidden="true">↗</span></a>
-                  <a href="https://github.com/kakao4-KAKAMU" target="_blank" rel="noopener noreferrer">Organization <span aria-hidden="true">↗</span></a>
-                  <a href="./filma.html">View case study <span aria-hidden="true">→</span></a>
+                  <a href="https://github.com/kakao4-KAKAMU/kakamu_helm" target="_blank" rel="noopener noreferrer">Helm 저장소 <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/kakao4-KAKAMU" target="_blank" rel="noopener noreferrer">프로젝트 전체 저장소 <span aria-hidden="true">↗</span></a>
+                  <a href="./filma.html">상세 사례 보기 <span aria-hidden="true">→</span></a>
                 </div>
               </div>
               <dl class="project-details">
-                <div><dt>Problem</dt><dd>GPU 기반 AI 서비스와 여러 데이터 워크로드를 일관되게 배포하고, 클러스터와 애플리케이션 상태를 확인할 수 있는 운영 환경이 필요했습니다.</dd></div>
-                <div><dt>My Role</dt><dd>4인 팀에서 Infrastructure / DevOps를 담당해 클라우드 네트워크, Kubernetes, 배포 자동화와 관측 환경을 주로 구축했습니다.</dd></div>
-                <div><dt>Architecture</dt><dd>Kakao Cloud의 퍼블릭·프라이빗 서브넷을 분리하고 Nginx Ingress를 진입점으로 애플리케이션, PostgreSQL, Neo4j, Redis, vLLM 워크로드를 구성했습니다.</dd></div>
-                <div><dt>Automation</dt><dd>GitHub Actions에서 이미지를 빌드·푸시하고 Helm과 Argo CD가 변경된 배포 구성을 동기화하도록 GitOps 파이프라인을 구축했습니다.</dd></div>
-                <div><dt>Observability</dt><dd>Prometheus와 Grafana로 메트릭을 수집하고 Grafana Alloy, Loki, OpenTelemetry로 로그와 요청 흐름을 확인할 수 있도록 구성했습니다.</dd></div>
-                <div><dt>Troubleshooting</dt><dd>GPU 리소스 미인식, Redis 스케줄링 실패, Loki PVC 바인딩 문제를 런타임·리소스 요청·스토리지 계층으로 나눠 분석하고 해결했습니다.</dd></div>
-                <div><dt>Reliability</dt><dd>실제 사용량을 근거로 Resource Request를 조정하고, GPU 드라이버 작업 시 Drain → Maintenance → Uncordon 절차로 노드를 유지보수했습니다.</dd></div>
-                <div><dt>Result</dt><dd>인프라 구성부터 이미지 빌드, GitOps 배포, 메트릭·로그 확인까지 연결된 반복 가능한 서비스 운영 흐름을 구축했습니다.</dd></div>
+                <div><dt>문제</dt><dd>GPU 기반 AI 서비스와 여러 데이터 워크로드를 일관되게 배포하고, 클러스터와 애플리케이션 상태를 확인할 수 있는 운영 환경이 필요했습니다.</dd></div>
+                <div><dt>담당</dt><dd>4인 팀의 인프라 담당으로 클라우드 네트워크, Kubernetes 워크로드, Helm Chart, GitOps 배포와 관측 환경을 구축했습니다.</dd></div>
+                <div><dt>아키텍처</dt><dd>Kakao Cloud의 퍼블릭·프라이빗 서브넷을 분리하고 Nginx Ingress를 진입점으로 애플리케이션, PostgreSQL, Neo4j, Redis, vLLM 워크로드를 구성했습니다.</dd></div>
+                <div><dt>자동화</dt><dd>GitHub Actions에서 이미지를 빌드·푸시하고 Helm Values의 이미지 태그를 갱신하면, Argo CD가 변경된 구성을 Kubernetes 클러스터에 동기화하도록 구성했습니다.</dd></div>
+                <div><dt>관측</dt><dd>Prometheus와 Grafana로 메트릭을 수집하고 Grafana Alloy, Loki, OpenTelemetry로 로그와 요청 흐름을 확인할 수 있도록 구성했습니다.</dd></div>
+                <div><dt>문제 해결</dt><dd>GPU 리소스 미인식, Redis 스케줄링 실패, Loki PVC 바인딩 문제를 런타임·리소스 요청·스토리지 계층으로 나눠 분석하고 해결했습니다.</dd></div>
+                <div><dt>안정성</dt><dd>실제 사용량을 근거로 Resource Request를 조정하고, GPU 드라이버 작업 시 Drain → Maintenance → Uncordon 절차로 노드를 유지보수했습니다.</dd></div>
+                <div><dt>결과</dt><dd>애플리케이션 변경이 이미지 빌드, Helm Values 갱신과 Argo CD 배포로 이어지고 운영 신호를 확인할 수 있는 반복 가능한 흐름을 구축했습니다.</dd></div>
               </dl>
             </article>
           </div>
@@ -299,7 +300,7 @@
             <article><span>02</span><h3>GitOps 배포 자동화</h3><p>GitHub Actions에서 이미지를 빌드하고 Helm Values를 변경하면 Argo CD가 클러스터 상태를 동기화하도록 구성했습니다.</p></article>
             <article><span>03</span><h3>Observability 기반 문제 진단</h3><p>Prometheus·Grafana·Loki·OpenTelemetry에서 수집한 메트릭, 로그와 분산 추적 데이터로 장애와 지연이 발생한 계층을 좁혔습니다.</p></article>
             <article><span>04</span><h3>워크로드 특성별 오케스트레이션</h3><p>CPU·GPU 노드를 구분하고 Device Plugin, RuntimeClass, Resource Request와 HPA를 워크로드 특성에 맞게 구성했습니다.</p></article>
-            <article><span>05</span><h3>근거 기반 안정성 개선</h3><p>CPU 예약률과 실제 사용량의 괴리를 분석해 스케줄링을 정상화하고, PV 부재로 인한 PVC 바인딩 문제를 스토리지 직접 구성을 통해 해결했습니다.</p></article>
+            <article><span>05</span><h3>근거 기반 안정성 개선</h3><p>CPU Request 98%와 실제 사용률 10~25%의 차이를 근거로 요청값을 조정하고, CSI가 없는 환경에서는 Local Volume용 StorageClass와 PV를 구성해 PVC 바인딩 문제를 해결했습니다.</p></article>
             <article><span>06</span><h3>일관된 운영 절차</h3><p>이미지 빌드, 태그 변경, 배포 동기화와 Discord 상태 알림을 연결해 팀이 동일한 절차로 변경 사항을 전달하도록 했습니다.</p></article>
           </div>
         </div>
@@ -348,7 +349,7 @@
           <div>
             <p class="section-index">06 / CONTACT</p>
             <h2 id="contact-title">더 나은 운영 환경을 만드는 기회를 찾고 있습니다.</h2>
-            <p>Platform Engineer와 Cloud Infrastructure 직무에 관한 연락을 기다립니다.</p>
+            <p>Platform Engineer와 Cloud Infrastructure 직무의 채용 및 협업 제안을 기다립니다.</p>
           </div>
           <div class="contact-links">
             <a href="https://github.com/oyt2020" target="_blank" rel="noopener noreferrer">
