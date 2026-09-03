@@ -126,7 +126,7 @@
             <article>
               <span>Outcome</span>
               <h3>반복 가능한 운영 흐름</h3>
-              <p>코드 변경부터 이미지 빌드, 배포 동기화, 상태 확인과 장애 분석까지 하나의 흐름으로 연결했습니다.</p>
+              <p>코드 변경부터 이미지 빌드, GitOps 동기화, 분산 추적 기반 병목 진단까지 유기적인 운영 파이프라인을 완성했습니다.</p>
             </article>
           </div>
 
@@ -151,7 +151,7 @@
 
           <div class="decision-list" aria-label="주요 아키텍처 결정">
             <article><span>01</span><strong>Network isolation</strong><p>퍼블릭·프라이빗 서브넷을 분리하고 관리 및 서비스 트래픽의 경계를 구분했습니다.</p></article>
-            <article><span>02</span><strong>Workload placement</strong><p>GPU VM과 CPU Worker Node Pool을 구분해 워크로드 특성에 맞게 배치했습니다.</p></article>
+            <article><span>02</span><strong>Workload placement</strong><p>고비용 GPU VM과 세 대의 CPU Worker Node Pool을 물리적으로 분리해 AI 서빙과 일반 워크로드 간의 자원 경합을 방지했습니다.</p></article>
             <article><span>03</span><strong>Single ingress path</strong><p>Nginx Ingress Controller를 공통 진입점으로 두어 라우팅 구성을 일관되게 관리했습니다.</p></article>
           </div>
 
@@ -241,7 +241,7 @@
             <p class="section-index">04 / OBSERVABILITY</p>
             <h2 id="observability-title">운영 판단에 필요한 신호를 한곳에 모았습니다.</h2>
             <p>
-              노드 자원, GPU 상태와 부하 테스트 지표를 Grafana에서 확인하고, Loki와 OpenTelemetry를 통해
+              노드 자원, GPU 상태와 부하 테스트 지표를 비롯한 주요 지표를 Grafana에서 확인하고, Loki와 OpenTelemetry를 통해
               로그 및 서비스 구간별 요청 흐름을 분석할 수 있도록 구성했습니다.
             </p>
           </div>
@@ -290,15 +290,15 @@
               <span>TRACE INVESTIGATION / LOGIN</span>
               <h3>느린 로그인 요청의 병목 구간을 Span 단위로 좁혔습니다.</h3>
               <p>
-                별도 대시보드 대신 Grafana Explore에 OpenTelemetry Trace 데이터를 연결해 로컬 로그인 요청을
-                직접 분석했습니다. 전체 <code>POST /users/login/local</code> 요청은 1.44초였고, 그중
-                <code>auth.login.verify_password</code>가 1.37초를 차지해 데이터베이스 조회나 토큰 생성이 아닌
-                비밀번호 검증 구간이 지연의 대부분임을 확인했습니다.
+                부하 테스트 중 발생한 응답 지연이 인프라 자원(CPU/네트워크)의 한계인지 애플리케이션 내부 병목인지
+                규명하기 위해 Grafana Explore에 OpenTelemetry Trace 데이터를 연결해 로컬 로그인 요청을 분석했습니다.
+                전체 <code>POST /users/login/local</code> 요청 1.44초 중 <code>auth.login.verify_password</code>가
+                1.37초를 차지해 데이터베이스 I/O나 인프라 문제가 아닌 비밀번호 해싱 검증 로직이 지연의 핵심임을 확인했습니다.
               </p>
               <p>
-                로그인 처리 비용이 핵심 서비스 API의 부하 테스트 결과에 섞이지 않도록 인증 성능과 인증 이후
-                API 성능을 별도 시나리오로 분리했습니다. 후속 테스트에서는 사전에 발급한 토큰을 사용해 핵심
-                API와 HPA 동작을 관찰했습니다.
+                이 분석을 통해 불필요한 인프라 증설을 방지하고, 로그인 처리 비용이 메인 서비스 부하 테스트 결과에
+                왜곡을 주지 않도록 인증 단계와 API 부하 시나리오를 분리했습니다. 후속 테스트에서는 사전에 발급한
+                토큰을 활용해 핵심 API 성능과 클러스터 HPA 스케일아웃을 정밀하게 측정했습니다.
               </p>
               <dl>
                 <div><dt>Total request</dt><dd>1.44s</dd></div>
@@ -307,7 +307,7 @@
               </dl>
               <p class="trace-note">
                 후속 실행은 사용자 수와 실행 시간 등 조건이 달라 직접적인 성능 개선 비교에는 사용하지 않았습니다.
-                이 사례는 분산 추적으로 병목을 식별하고, 측정 목적에 맞게 테스트 시나리오를 분리한 과정입니다.
+                이 사례는 분산 추적으로 병목 계층을 식별하고, 측정 목적에 맞게 테스트 시나리오를 분리한 과정입니다.
               </p>
             </div>
 
@@ -363,9 +363,9 @@
             </header>
             <div class="incident-flow">
               <div><span>Symptom</span><p>Redis Pod가 Pending 상태였고 Scheduler 이벤트에는 <code>Insufficient cpu</code>가 기록되었습니다.</p></div>
-              <div><span>Diagnosis</span><p>Grafana의 실제 CPU 사용량과 Node에 예약된 Resource Request를 비교했습니다.</p></div>
-              <div><span>Resolution</span><p>과도하게 설정된 Helm Values의 CPU Request를 서비스 특성에 맞게 조정했습니다.</p></div>
-              <div><span>Verification</span><p>설정 변경 후 Redis Pod가 1/1 Running 상태로 스케줄링되었습니다.</p></div>
+              <div><span>Diagnosis</span><p>Grafana의 실제 노드 CPU 사용률(10~25%)과 과도하게 예약된 Resource Request(98%) 간의 큰 괴리를 확인했습니다.</p></div>
+              <div><span>Resolution</span><p>실제 워크로드 사용량에 근거하여 Helm Values의 과도한 CPU Request를 서비스 특성에 맞게 현실적으로 하향 조정했습니다.</p></div>
+              <div><span>Verification</span><p>스케줄링 병목이 해소되어 Redis Pod가 1/1 Running 상태로 즉시 정상 기동되었습니다.</p></div>
             </div>
             <div class="evidence-grid evidence-grid-four">
               <figure class="case-figure"><a href="./assets/projects/filma/redis-pending.png" target="_blank" aria-label="Redis Pending 상태 크게 보기"><img src="./assets/projects/filma/redis-pending.png" alt="Redis Pod가 0/1 Pending 상태인 kubectl 결과" loading="lazy" width="621" height="74" /></a><figcaption><span>01</span>Pending</figcaption></figure>
@@ -383,9 +383,9 @@
             </header>
             <div class="incident-flow">
               <div><span>Symptom</span><p>Loki Pod가 Pending 상태였고 <code>unbound immediate PersistentVolumeClaims</code> 이벤트가 발생했습니다.</p></div>
-              <div><span>Diagnosis</span><p>사용 가능한 CSI StorageClass가 없어 Dynamic Provisioning이 동작하지 않는 것을 확인했습니다.</p></div>
-              <div><span>Resolution</span><p>Local Volume, StorageClass와 PersistentVolume을 구성하고 Helm Values에 StorageClass를 지정했습니다.</p></div>
-              <div><span>Verification</span><p>PVC가 Bound 된 뒤 Loki와 관련 Pod가 정상적으로 Running 상태가 되었습니다.</p></div>
+              <div><span>Diagnosis</span><p>클라우드 환경에 동적 프로비저닝을 지원하는 CSI StorageClass가 없어 Dynamic Provisioning이 실패함을 확인했습니다.</p></div>
+              <div><span>Resolution</span><p>Local Volume, 전용 StorageClass와 PersistentVolume을 직접 수동 구성하고 Helm Values에 StorageClass를 매핑했습니다.</p></div>
+              <div><span>Verification</span><p>PVC가 즉시 Bound 상태로 전환된 뒤 Loki와 관련 캐시 Pod가 정상적으로 Running 상태가 되었습니다.</p></div>
             </div>
             <div class="evidence-grid evidence-grid-three">
               <figure class="case-figure"><a href="./assets/projects/filma/loki-pending.png" target="_blank" aria-label="Loki Pending 상태 크게 보기"><img src="./assets/projects/filma/loki-pending.png" alt="Loki와 캐시 Pod 일부가 Pending 상태인 kubectl 결과" loading="lazy" width="714" height="191" /></a><figcaption><span>01</span>Pending</figcaption></figure>
@@ -401,11 +401,11 @@
         <div class="container case-result">
           <div>
             <p class="section-index">06 / RESULT &amp; LEARNING</p>
-            <h2 id="result-title">Kubernetes를 사용하는 경험에서<br />운영하는 경험으로 확장했습니다.</h2>
+            <h2 id="result-title">단순히 서비스를 배포하는 것을 넘어,<br />동작 원리를 검증하고 운영하는 엔지니어로 성장했습니다.</h2>
           </div>
           <div>
-            <p class="lead">클러스터 구축, GitOps 배포, 관측 환경 구성과 장애 대응까지 플랫폼 운영의 전체 흐름을 직접 경험했습니다.</p>
-            <p>문제가 발생하면 설정값부터 바꾸기보다 로그·이벤트·메트릭을 확인하고, 네트워크·런타임·스케줄러·스토리지의 동작 경로를 따라 원인을 좁히는 기준을 갖게 되었습니다.</p>
+            <p class="lead">클러스터 인프라 구축부터 GitOps 배포 파이프라인, 풀스택 관측 환경과 심층 트러블슈팅까지 플랫폼 엔지니어링의 전체 생명주기를 직접 경험했습니다.</p>
+            <p>장애가 발생했을 때 임의로 설정을 변경하기보다 이벤트·로그·메트릭을 교차 검증하고, 네트워크·런타임·스케줄러·스토리지의 메커니즘을 따라 근본 원인을 규명하는 엔지니어링 기준을 확립했습니다.</p>
             <div class="case-actions">
               <a class="button button-primary" href="https://github.com/kakao4-KAKAMU/kakamu_helm" target="_blank" rel="noopener noreferrer">Review Helm charts <span aria-hidden="true">↗</span></a>
               <a class="button button-secondary" href="./index.html#projects">Back to portfolio <span aria-hidden="true">←</span></a>

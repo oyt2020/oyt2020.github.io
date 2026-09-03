@@ -73,7 +73,7 @@
             </h1>
             <p class="hero-role">Platform Engineer</p>
             <p class="hero-description">
-              안정적인 플랫폼과 자동화된 인프라를 통해 더 나은 개발 환경을 만듭니다.
+              클라우드 인프라 자동화와 관측 체계를 바탕으로 더 나은 개발 환경과 안정적인 서비스를 만듭니다.
             </p>
 
             <div class="hero-actions" aria-label="주요 링크">
@@ -156,15 +156,13 @@
             <h2 id="about-title">운영을 넘어,<br />더 나은 개발 환경을 설계합니다.</h2>
           </div>
           <div class="about-copy">
-            <!-- TODO: ABOUT 소개 문구를 본인의 경험과 강점에 맞게 수정하세요. -->
             <p class="lead">
-              안정적인 인프라와 반복 가능한 자동화를 통해 팀이 제품 개발에 집중할 수 있는 환경을 만드는
-              플랫폼 엔지니어를 목표로 하고 있습니다.
+              안정적인 인프라와 반복 가능한 자동화를 통해 동료 개발자가 개발에 온전히 집중할 수 있는 환경을 만드는 플랫폼 엔지니어 오용택입니다.
             </p>
             <p>
-              선언적인 인프라, 일관된 배포 파이프라인, 관측 가능한 시스템을 기반으로 운영 복잡도를 낮추고
-              Developer Experience를 개선하는 데 관심이 있습니다. 기술을 도입하는 것보다 문제를 명확히
-              정의하고, 측정 가능한 결과로 연결하는 과정을 중요하게 생각합니다.
+              선언적인 인프라(IaC), 일관된 GitOps 배포 파이프라인, 관측 가능한 시스템을 기반으로 운영 복잡도를 낮추고
+              Developer Experience를 개선하는 데 집중합니다. 기술을 단순 도입하기보다 문제의 본질을 정의하고,
+              측정 가능한 결과로 연결하는 엔지니어링 과정을 중요하게 생각합니다.
             </p>
             <div class="principles" aria-label="엔지니어링 원칙">
               <span>반복 작업의 자동화</span>
@@ -301,7 +299,7 @@
             <article><span>02</span><h3>GitOps 배포 자동화</h3><p>GitHub Actions에서 이미지를 빌드하고 Helm Values를 변경하면 Argo CD가 클러스터 상태를 동기화하도록 구성했습니다.</p></article>
             <article><span>03</span><h3>Observability 기반 문제 진단</h3><p>Prometheus·Grafana·Loki·OpenTelemetry에서 수집한 메트릭, 로그와 분산 추적 데이터로 장애와 지연이 발생한 계층을 좁혔습니다.</p></article>
             <article><span>04</span><h3>워크로드 특성별 오케스트레이션</h3><p>CPU·GPU 노드를 구분하고 Device Plugin, RuntimeClass, Resource Request와 HPA를 워크로드 특성에 맞게 구성했습니다.</p></article>
-            <article><span>05</span><h3>근거 기반 안정성 개선</h3><p>Redis와 Loki의 Pending 원인을 리소스 요청과 스토리지 계층에서 찾고, 설정 변경 후 Running 상태를 검증했습니다.</p></article>
+            <article><span>05</span><h3>근거 기반 안정성 개선</h3><p>CPU 예약률과 실제 사용량의 괴리를 분석해 스케줄링을 정상화하고, PV 부재로 인한 PVC 바인딩 문제를 스토리지 직접 구성을 통해 해결했습니다.</p></article>
             <article><span>06</span><h3>일관된 운영 절차</h3><p>이미지 빌드, 태그 변경, 배포 동기화와 Discord 상태 알림을 연결해 팀이 동일한 절차로 변경 사항을 전달하도록 했습니다.</p></article>
           </div>
         </div>
