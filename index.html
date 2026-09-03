@@ -252,18 +252,18 @@
                   <span>GitHub Actions</span><span>Prometheus</span><span>Grafana</span>
                 </div>
                 <div class="project-links">
-                  <a href="https://github.com/kakao4-KAKAMU/kakamu_helm" target="_blank" rel="noopener noreferrer">Helm 저장소 <span aria-hidden="true">↗</span></a>
-                  <a href="https://github.com/kakao4-KAKAMU" target="_blank" rel="noopener noreferrer">프로젝트 전체 저장소 <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/kakao4-KAKAMU/kakamu_helm" target="_blank" rel="noopener noreferrer">Helm repository <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/kakao4-KAKAMU" target="_blank" rel="noopener noreferrer">Organization <span aria-hidden="true">↗</span></a>
                   <a href="./filma.html">상세 사례 보기 <span aria-hidden="true">→</span></a>
                 </div>
               </div>
               <dl class="project-details">
                 <div><dt>문제</dt><dd>GPU 기반 AI 서비스와 여러 데이터 워크로드를 일관되게 배포하고, 클러스터와 애플리케이션 상태를 확인할 수 있는 운영 환경이 필요했습니다.</dd></div>
-                <div><dt>담당</dt><dd>4인 팀의 인프라 담당으로 클라우드 네트워크, Kubernetes 워크로드, Helm Chart, GitOps 배포와 관측 환경을 구축했습니다.</dd></div>
+                <div><dt>역할</dt><dd>4인 팀에서 인프라 역할을 맡아 클라우드 네트워크, Kubernetes 워크로드, Helm Chart, GitOps 배포와 관측 환경을 구축했습니다.</dd></div>
                 <div><dt>아키텍처</dt><dd>Kakao Cloud의 퍼블릭·프라이빗 서브넷을 분리하고 Nginx Ingress를 진입점으로 애플리케이션, PostgreSQL, Neo4j, Redis, vLLM 워크로드를 구성했습니다.</dd></div>
                 <div><dt>자동화</dt><dd>GitHub Actions에서 이미지를 빌드·푸시하고 Helm Values의 이미지 태그를 갱신하면, Argo CD가 변경된 구성을 Kubernetes 클러스터에 동기화하도록 구성했습니다.</dd></div>
                 <div><dt>관측</dt><dd>Prometheus와 Grafana로 메트릭을 수집하고 Grafana Alloy, Loki, OpenTelemetry로 로그와 요청 흐름을 확인할 수 있도록 구성했습니다.</dd></div>
-                <div><dt>문제 해결</dt><dd>GPU 리소스 미인식, Redis 스케줄링 실패, Loki PVC 바인딩 문제를 런타임·리소스 요청·스토리지 계층으로 나눠 분석하고 해결했습니다.</dd></div>
+                <div><dt>트러블슈팅</dt><dd>GPU 리소스 미인식, Redis 스케줄링 실패, Loki PVC 바인딩 문제를 런타임·리소스 요청·스토리지 계층으로 나눠 분석하고 해결했습니다.</dd></div>
                 <div><dt>안정성</dt><dd>실제 사용량을 근거로 Resource Request를 조정하고, GPU 드라이버 작업 시 Drain → Maintenance → Uncordon 절차로 노드를 유지보수했습니다.</dd></div>
                 <div><dt>결과</dt><dd>애플리케이션 변경이 이미지 빌드, Helm Values 갱신과 Argo CD 배포로 이어지고 운영 신호를 확인할 수 있는 반복 가능한 흐름을 구축했습니다.</dd></div>
               </dl>
@@ -282,8 +282,8 @@
             <p>FILMA에서 직접 구축하고 문제 해결에 활용한 GitOps, Kubernetes, 관측 체계와 운영 원칙입니다.</p>
           </div>
 
-          <div class="architecture-flow architecture-flow-five" aria-label="FILMA 코드 변경부터 운영 피드백까지의 전달 흐름">
-            <div class="flow-node"><small>01</small><strong>코드 변경</strong><span>애플리케이션 저장소</span></div>
+          <div class="architecture-flow architecture-flow-five" aria-label="FILMA 코드 변경부터 운영 관측까지의 전달 흐름">
+            <div class="flow-node"><small>01</small><strong>코드 변경</strong><span>Git 저장소</span></div>
             <span class="flow-line" aria-hidden="true"></span>
             <div class="flow-node"><small>02</small><strong>이미지 빌드</strong><span>GitHub Actions · Docker</span></div>
             <span class="flow-line" aria-hidden="true"></span>
@@ -292,7 +292,6 @@
             <div class="flow-node"><small>04</small><strong>Argo CD 동기화</strong><span>GitOps · Kubernetes</span></div>
             <span class="flow-line" aria-hidden="true"></span>
             <div class="flow-node"><small>05</small><strong>운영 관측</strong><span>메트릭 · 로그 · 분산 추적</span></div>
-            <span class="flow-feedback" aria-hidden="true">운영 피드백</span>
           </div>
 
           <div class="engineering-grid">
@@ -318,13 +317,13 @@
             <li>
               <div class="timeline-marker" aria-hidden="true"></div>
               <div class="timeline-meta"><time datetime="2026-05">2026.05 — 2026.07</time><span>부트캠프 최종 프로젝트</span></div>
-              <div class="timeline-content"><h3>FILMA — Cloud-Native Recommendation Platform</h3><p>4인 팀에서 Infrastructure / DevOps를 담당해 Kakao Cloud 기반 Kubernetes 환경과 GitOps 배포·관측 체계를 구축했습니다.</p></div>
+              <div class="timeline-content"><h3>FILMA — Cloud-Native Recommendation Platform</h3><p>4인 팀에서 Infrastructure / DevOps 역할을 맡아 Kakao Cloud 기반 Kubernetes 환경과 GitOps 배포·관측 체계를 구축했습니다.</p></div>
             </li>
             <li>
               <div class="timeline-marker" aria-hidden="true"></div>
               <!-- TODO: 자격증의 정확한 취득일을 표시하려면 아래 연도와 datetime 값을 수정하세요. -->
               <div class="timeline-meta"><time datetime="2026">2026</time><span>자격증</span></div>
-              <div class="timeline-content"><h3>AWS Certified Cloud Practitioner (CLF-C02)</h3><p>AWS Cloud의 핵심 서비스, 보안, 요금 체계와 공동 책임 모델에 대한 기초 지식을 검증했습니다.</p></div>
+              <div class="timeline-content"><h3>AWS Certified Cloud Practitioner (CLF-C02)</h3></div>
             </li>
             <li>
               <div class="timeline-marker" aria-hidden="true"></div>

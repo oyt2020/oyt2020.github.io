@@ -871,16 +871,6 @@ p {
   content: "";
 }
 
-.flow-feedback {
-  position: absolute;
-  right: 42px;
-  bottom: 12px;
-  color: var(--color-faint);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
-}
-
 .engineering-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1736,11 +1726,6 @@ p {
     transform: rotate(135deg);
   }
 
-  .architecture-flow-five .flow-feedback {
-    right: 28px;
-    bottom: 16px;
-  }
-
   .contact-card {
     grid-template-columns: 1fr;
     gap: 42px;
@@ -1919,11 +1904,6 @@ p {
     margin-bottom: -1px;
     margin-left: -2px;
     transform: rotate(135deg);
-  }
-
-  .flow-feedback {
-    right: 28px;
-    bottom: 16px;
   }
 
   .timeline li {

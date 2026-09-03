@@ -71,10 +71,10 @@
 
               <div class="case-actions" aria-label="프로젝트 외부 링크">
                 <a class="button button-primary" href="https://github.com/kakao4-KAKAMU/kakamu_helm" target="_blank" rel="noopener noreferrer">
-                  Helm 저장소 <span aria-hidden="true">↗</span>
+                  Helm repository <span aria-hidden="true">↗</span>
                 </a>
                 <a class="button button-secondary" href="https://github.com/kakao4-KAKAMU" target="_blank" rel="noopener noreferrer">
-                  프로젝트 전체 저장소 <span aria-hidden="true">↗</span>
+                  Organization <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
@@ -119,9 +119,9 @@
               <p>웹 서비스, PostgreSQL, Neo4j, Redis와 GPU 기반 vLLM을 하나의 플랫폼에서 안정적으로 운영해야 했습니다.</p>
             </article>
             <article>
-              <span>담당</span>
+              <span>역할</span>
               <h3>Infrastructure / DevOps</h3>
-              <p>4인 팀의 인프라 담당으로 클라우드 네트워크, Kubernetes 워크로드, Helm Chart, GitOps 배포와 관측 환경을 구축했습니다.</p>
+              <p>4인 팀에서 인프라 역할을 맡아 클라우드 네트워크, Kubernetes 워크로드, Helm Chart, GitOps 배포와 관측 환경을 구축했습니다.</p>
             </article>
             <article>
               <span>결과</span>
@@ -167,6 +167,21 @@
             </a>
             <figcaption><span>FIG 02</span>GPU 노드와 CPU Worker Node의 워크로드 배치</figcaption>
           </figure>
+
+          <div class="evidence-grid">
+            <figure class="case-figure">
+              <a href="./assets/projects/filma/ingress-routing-detail.png" target="_blank" aria-label="FILMA Nginx Ingress 라우팅 구성 크게 보기">
+                <img
+                  src="./assets/projects/filma/ingress-routing-detail.png"
+                  alt="Nginx Load Balancer에서 Nginx Ingress Controller를 거쳐 front-service와 Pod로 연결되는 라우팅 및 포트 구성"
+                  loading="lazy"
+                  width="1271"
+                  height="675"
+                />
+              </a>
+              <figcaption><span>구성 상세</span>Load Balancer → Nginx Ingress → front-service 라우팅과 포트 매핑</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
