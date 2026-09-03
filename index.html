@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>오용택 | Platform Engineer</title>
+    <meta
+      name="description"
+      content="안정적인 플랫폼과 자동화된 인프라를 설계하는 Platform Engineer 오용택의 포트폴리오입니다."
+    />
+    <meta name="theme-color" content="#0b1017" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="오용택 | Platform Engineer" />
+    <meta
+      property="og:description"
+      content="Building reliable platforms, automating infrastructure, and improving developer experience."
+    />
+    <!-- TODO: 배포 주소가 확정되면 아래 URL을 실제 주소로 수정하세요. -->
+    <meta property="og:url" content="https://oyt2020.github.io/" />
+    <meta property="og:locale" content="ko_KR" />
+    <!-- TODO: assets/og-image.png를 추가한 뒤 아래 주석을 해제하세요. 권장 크기: 1200x630 -->
+    <!-- <meta property="og:image" content="https://oyt2020.github.io/assets/og-image.png" /> -->
+
+    <!-- TODO: favicon 파일을 assets/favicon.svg에 추가한 뒤 아래 주석을 해제하세요. -->
+    <!-- <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" /> -->
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+    <header class="site-header">
+      <nav class="nav container" aria-label="주요 메뉴">
+        <a class="brand" href="#top" aria-label="오용택 포트폴리오 홈">
+          <span class="brand-prompt" aria-hidden="true">~/</span>oyt
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="메뉴 열기"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#engineering">Engineering</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero section" id="top" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Open to opportunities</p>
+            <h1 id="hero-title">
+              <span class="hero-line">안녕하세요,</span>
+              <span class="hero-line hero-identity"><span class="hero-name">오용택</span>입니다.</span>
+              <span class="hero-line hero-statement">신뢰할 수 있는 플랫폼을 만듭니다.</span>
+            </h1>
+            <p class="hero-role">Platform Engineer</p>
+            <p class="hero-description">
+              안정적인 플랫폼과 자동화된 인프라를 통해 더 나은 개발 환경을 만듭니다.
+            </p>
+
+            <div class="hero-actions" aria-label="주요 링크">
+              <a class="button button-primary" href="https://github.com/oyt2020" target="_blank" rel="noopener noreferrer">
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+              <div class="email-popover-wrap" data-email="oyt201@naver.com">
+                <button
+                  class="button button-secondary email-trigger"
+                  id="email-trigger"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="email-popover"
+                  aria-haspopup="dialog"
+                >
+                  Email
+                </button>
+                <div
+                  class="email-popover"
+                  id="email-popover"
+                  role="dialog"
+                  aria-labelledby="email-popover-title"
+                  hidden
+                >
+                  <p class="email-popover-label" id="email-popover-title">CONTACT CHANNEL</p>
+                  <code class="email-address">oyt201@naver.com</code>
+                  <div class="email-popover-actions">
+                    <button class="email-action" type="button" data-copy-email>Copy email</button>
+                    <a class="email-action email-action-primary" href="mailto:oyt201@naver.com" data-send-email>
+                      Send email <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                  <p class="sr-only" aria-live="polite" data-copy-status></p>
+                </div>
+              </div>
+              <!-- TODO: 저장소 루트에 실제 resume.pdf 파일을 추가하세요. -->
+              <a class="button button-secondary" href="./resume.pdf">Resume <span aria-hidden="true">↓</span></a>
+            </div>
+
+            <dl class="hero-meta" aria-label="관심 분야">
+              <div>
+                <dt>Focus</dt>
+                <dd>Platform · Cloud · DevOps</dd>
+              </div>
+              <div>
+                <dt>Based in</dt>
+                <dd>Seoul, KR</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="terminal" aria-label="플랫폼 상태를 표현한 터미널 인터페이스">
+            <div class="terminal-bar">
+              <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>platform-status.sh</span>
+              <span aria-hidden="true"></span>
+            </div>
+            <div class="terminal-body">
+              <p><span class="terminal-prompt">$</span> kubectl get platform</p>
+              <div class="terminal-table" role="presentation">
+                <span>COMPONENT</span><span>STATUS</span><span>MODE</span>
+                <strong>infrastructure</strong><em>Healthy</em><span>IaC</span>
+                <strong>delivery</strong><em>Automated</em><span>CI/CD</span>
+                <strong>observability</strong><em>Ready</em><span>SLO</span>
+                <strong>developer-xp</strong><em>Improving</em><span>Self-service</span>
+              </div>
+              <p class="terminal-result"><span aria-hidden="true">✓</span> All systems operational</p>
+              <p><span class="terminal-prompt">$</span> <span class="cursor" aria-hidden="true"></span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container section-grid">
+          <div class="section-heading">
+            <p class="section-index">01 / ABOUT</p>
+            <h2 id="about-title">운영을 넘어,<br />더 나은 개발 환경을 설계합니다.</h2>
+          </div>
+          <div class="about-copy">
+            <!-- TODO: ABOUT 소개 문구를 본인의 경험과 강점에 맞게 수정하세요. -->
+            <p class="lead">
+              안정적인 인프라와 반복 가능한 자동화를 통해 팀이 제품 개발에 집중할 수 있는 환경을 만드는
+              플랫폼 엔지니어를 목표로 하고 있습니다.
+            </p>
+            <p>
+              선언적인 인프라, 일관된 배포 파이프라인, 관측 가능한 시스템을 기반으로 운영 복잡도를 낮추고
+              Developer Experience를 개선하는 데 관심이 있습니다. 기술을 도입하는 것보다 문제를 명확히
+              정의하고, 측정 가능한 결과로 연결하는 과정을 중요하게 생각합니다.
+            </p>
+            <div class="principles" aria-label="엔지니어링 원칙">
+              <span>반복 작업의 자동화</span>
+              <span>장애를 고려한 설계</span>
+              <span>관측과 측정을 통한 개선</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tinted" id="stack" aria-labelledby="stack-title">
+        <div class="container">
+          <div class="section-heading section-heading-row">
+            <div>
+              <p class="section-index">02 / TECH STACK</p>
+              <h2 id="stack-title">도구보다 문제 해결에 집중합니다.</h2>
+            </div>
+            <p>인프라의 전체 생명주기를 이해하기 위해 학습하고 활용하는 기술입니다.</p>
+          </div>
+
+          <!-- TODO: 아래 .stack-card 단위를 복사하거나 삭제하여 기술 스택을 수정하세요. -->
+          <div class="stack-grid">
+            <article class="stack-card">
+              <span class="stack-number">01</span>
+              <h3>Cloud</h3>
+              <div class="badge-list"><span>AWS</span><span>KakaoCloud</span></div>
+            </article>
+            <article class="stack-card">
+              <span class="stack-number">02</span>
+              <h3>Container</h3>
+              <div class="badge-list"><span>Docker</span><span>Kubernetes</span></div>
+            </article>
+            <article class="stack-card">
+              <span class="stack-number">03</span>
+              <h3>Infrastructure as Code</h3>
+              <div class="badge-list"><span>Terraform</span></div>
+            </article>
+            <article class="stack-card">
+              <span class="stack-number">04</span>
+              <h3>CI / CD</h3>
+              <div class="badge-list"><span>GitHub Actions</span></div>
+            </article>
+            <article class="stack-card">
+              <span class="stack-number">05</span>
+              <h3>OS</h3>
+              <div class="badge-list"><span>Linux</span></div>
+            </article>
+            <article class="stack-card">
+              <span class="stack-number">06</span>
+              <h3>Observability</h3>
+              <div class="badge-list"><span>Prometheus</span><span>Grafana</span></div>
+            </article>
+            <article class="stack-card">
+              <span class="stack-number">07</span>
+              <h3>Language / Script</h3>
+              <div class="badge-list"><span>Golang</span><span>Python</span><span>Bash</span></div>
+            </article>
+            <article class="stack-card">
+              <span class="stack-number">08</span>
+              <h3>Version Control</h3>
+              <div class="badge-list"><span>Git</span><span>GitHub</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-heading section-heading-row">
+            <div>
+              <p class="section-index">03 / SELECTED PROJECT</p>
+              <h2 id="projects-title">기술 선택의 이유와 결과를 보여줍니다.</h2>
+            </div>
+            <p>문제 정의부터 자동화, 신뢰성, 결과까지 엔지니어링 의사결정을 중심으로 정리했습니다.</p>
+          </div>
+
+          <!-- 대표 프로젝트: 서비스 전체 맥락과 본인의 인프라 기여를 함께 설명합니다. -->
+          <div class="projects-list">
+            <article class="project-card">
+              <div class="project-summary">
+                <div class="project-kicker"><span>01</span><span>Infrastructure / DevOps</span></div>
+                <h3>FILMA — Cloud-Native Recommendation Platform</h3>
+                <p>멀티 페르소나 영화 추천 서비스를 안정적으로 배포하고 운영하기 위해 Kakao Cloud 기반 Kubernetes 인프라, GitOps CI/CD, Observability 환경을 구축한 부트캠프 최종 프로젝트</p>
+                <div class="badge-list">
+                  <span>Kakao Cloud</span><span>Kubernetes</span><span>Helm</span><span>Argo CD</span>
+                  <span>GitHub Actions</span><span>Prometheus</span><span>Grafana</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/kakao4-KAKAMU/kakamu_helm" target="_blank" rel="noopener noreferrer">Helm repository <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/kakao4-KAKAMU" target="_blank" rel="noopener noreferrer">Organization <span aria-hidden="true">↗</span></a>
+                  <a href="./filma.html">View case study <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+              <dl class="project-details">
+                <div><dt>Problem</dt><dd>GPU 기반 AI 서비스와 여러 데이터 워크로드를 일관되게 배포하고, 클러스터와 애플리케이션 상태를 확인할 수 있는 운영 환경이 필요했습니다.</dd></div>
+                <div><dt>My Role</dt><dd>4인 팀에서 Infrastructure / DevOps를 담당해 클라우드 네트워크, Kubernetes, 배포 자동화와 관측 환경을 주로 구축했습니다.</dd></div>
+                <div><dt>Architecture</dt><dd>Kakao Cloud의 퍼블릭·프라이빗 서브넷을 분리하고 Nginx Ingress를 진입점으로 애플리케이션, PostgreSQL, Neo4j, Redis, vLLM 워크로드를 구성했습니다.</dd></div>
+                <div><dt>Automation</dt><dd>GitHub Actions에서 이미지를 빌드·푸시하고 Helm과 Argo CD가 변경된 배포 구성을 동기화하도록 GitOps 파이프라인을 구축했습니다.</dd></div>
+                <div><dt>Observability</dt><dd>Prometheus와 Grafana로 메트릭을 수집하고 Grafana Alloy, Loki, OpenTelemetry로 로그와 요청 흐름을 확인할 수 있도록 구성했습니다.</dd></div>
+                <div><dt>Troubleshooting</dt><dd>GPU 리소스 미인식, Redis 스케줄링 실패, Loki PVC 바인딩 문제를 런타임·리소스 요청·스토리지 계층으로 나눠 분석하고 해결했습니다.</dd></div>
+                <div><dt>Reliability</dt><dd>실제 사용량을 근거로 Resource Request를 조정하고, GPU 드라이버 작업 시 Drain → Maintenance → Uncordon 절차로 노드를 유지보수했습니다.</dd></div>
+                <div><dt>Result</dt><dd>인프라 구성부터 이미지 빌드, GitOps 배포, 메트릭·로그 확인까지 연결된 반복 가능한 서비스 운영 흐름을 구축했습니다.</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tinted" id="engineering" aria-labelledby="engineering-title">
+        <div class="container">
+          <div class="section-heading section-heading-row">
+            <div>
+              <p class="section-index">04 / ENGINEERING</p>
+              <h2 id="engineering-title">배포부터 관측까지 하나의 운영 흐름으로 연결했습니다.</h2>
+            </div>
+            <p>FILMA에서 직접 구축하고 문제 해결에 활용한 GitOps, Kubernetes, 관측 체계와 운영 원칙입니다.</p>
+          </div>
+
+          <div class="architecture-flow architecture-flow-five" aria-label="FILMA 코드 변경부터 운영 피드백까지의 전달 흐름">
+            <div class="flow-node"><small>01</small><strong>코드 변경</strong><span>애플리케이션 저장소</span></div>
+            <span class="flow-line" aria-hidden="true"></span>
+            <div class="flow-node"><small>02</small><strong>이미지 빌드</strong><span>GitHub Actions · Docker</span></div>
+            <span class="flow-line" aria-hidden="true"></span>
+            <div class="flow-node"><small>03</small><strong>Helm 구성 변경</strong><span>이미지 태그 · Values</span></div>
+            <span class="flow-line" aria-hidden="true"></span>
+            <div class="flow-node"><small>04</small><strong>Argo CD 동기화</strong><span>GitOps · Kubernetes</span></div>
+            <span class="flow-line" aria-hidden="true"></span>
+            <div class="flow-node"><small>05</small><strong>운영 관측</strong><span>메트릭 · 로그 · 분산 추적</span></div>
+            <span class="flow-feedback" aria-hidden="true">운영 피드백</span>
+          </div>
+
+          <div class="engineering-grid">
+            <article><span>01</span><h3>Helm 기반 배포 구성</h3><p>애플리케이션별 Chart와 Values를 Git으로 관리해 배포 구성을 검토 가능하고 반복 가능한 형태로 유지했습니다.</p></article>
+            <article><span>02</span><h3>GitOps 배포 자동화</h3><p>GitHub Actions에서 이미지를 빌드하고 Helm Values를 변경하면 Argo CD가 클러스터 상태를 동기화하도록 구성했습니다.</p></article>
+            <article><span>03</span><h3>Observability 기반 문제 진단</h3><p>Prometheus·Grafana·Loki·OpenTelemetry에서 수집한 메트릭, 로그와 분산 추적 데이터로 장애와 지연이 발생한 계층을 좁혔습니다.</p></article>
+            <article><span>04</span><h3>워크로드 특성별 오케스트레이션</h3><p>CPU·GPU 노드를 구분하고 Device Plugin, RuntimeClass, Resource Request와 HPA를 워크로드 특성에 맞게 구성했습니다.</p></article>
+            <article><span>05</span><h3>근거 기반 안정성 개선</h3><p>Redis와 Loki의 Pending 원인을 리소스 요청과 스토리지 계층에서 찾고, 설정 변경 후 Running 상태를 검증했습니다.</p></article>
+            <article><span>06</span><h3>일관된 운영 절차</h3><p>이미지 빌드, 태그 변경, 배포 동기화와 Discord 상태 알림을 연결해 팀이 동일한 절차로 변경 사항을 전달하도록 했습니다.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="journey" aria-labelledby="journey-title">
+        <div class="container section-grid">
+          <div class="section-heading">
+            <p class="section-index">05 / EXPERIENCE &amp; LEARNING</p>
+            <h2 id="journey-title">배우고, 만들고,<br />기록합니다.</h2>
+            <p>교육과 프로젝트에서 익힌 내용을 자격증과 기술 기록으로 이어가고 있습니다.</p>
+          </div>
+
+          <ol class="timeline">
+            <li>
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-meta"><time datetime="2026-05">2026.05 — 2026.07</time><span>부트캠프 최종 프로젝트</span></div>
+              <div class="timeline-content"><h3>FILMA — Cloud-Native Recommendation Platform</h3><p>4인 팀에서 Infrastructure / DevOps를 담당해 Kakao Cloud 기반 Kubernetes 환경과 GitOps 배포·관측 체계를 구축했습니다.</p></div>
+            </li>
+            <li>
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <!-- TODO: 자격증의 정확한 취득일을 표시하려면 아래 연도와 datetime 값을 수정하세요. -->
+              <div class="timeline-meta"><time datetime="2026">2026</time><span>자격증</span></div>
+              <div class="timeline-content"><h3>AWS Certified Cloud Practitioner (CLF-C02)</h3><p>AWS Cloud의 핵심 서비스, 보안, 요금 체계와 공동 책임 모델에 대한 기초 지식을 검증했습니다.</p></div>
+            </li>
+            <li>
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-meta"><time datetime="2025-12-30">2025.12.30 — 2026.07.06</time><span>교육</span></div>
+              <div class="timeline-content"><h3>카카오클라우드 AIaaS 마스터 클래스 4기</h3><p>카카오클라우드 기반 AI 서비스 구축 과정을 수료하고, 최종 프로젝트 FILMA에서 Kubernetes 인프라와 배포·관측 환경 구축을 담당했습니다.</p></div>
+            </li>
+            <li>
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-meta"><span>지속적으로 기록</span><span>기술 블로그</span></div>
+              <div class="timeline-content">
+                <h3>기술 블로그</h3>
+                <p>Kubernetes를 비롯한 기술 학습, 프로그래밍 언어와 CS 공부, 프로젝트 트러블슈팅 과정을 기록하고 있습니다.</p>
+                <a class="timeline-link" href="https://cheolsu-dev.tistory.com/" target="_blank" rel="noopener noreferrer">기술 블로그 보기 <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="container contact-card">
+          <div>
+            <p class="section-index">06 / CONTACT</p>
+            <h2 id="contact-title">더 나은 운영 환경을 만드는 기회를 찾고 있습니다.</h2>
+            <p>Platform Engineer와 Cloud Infrastructure 직무에 관한 연락을 기다립니다.</p>
+          </div>
+          <div class="contact-links">
+            <a href="https://github.com/oyt2020" target="_blank" rel="noopener noreferrer">
+              <span><small>CODE</small>GitHub</span><span aria-hidden="true">↗</span>
+            </a>
+            <div class="email-popover-wrap contact-email" data-email="oyt201@naver.com">
+              <button
+                class="contact-link email-trigger"
+                id="contact-email-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="contact-email-popover"
+                aria-haspopup="dialog"
+              >
+                <span><small>MESSAGE</small>Email</span><span aria-hidden="true">···</span>
+              </button>
+              <div
+                class="email-popover contact-email-popover"
+                id="contact-email-popover"
+                role="dialog"
+                aria-labelledby="contact-email-popover-title"
+                hidden
+              >
+                <p class="email-popover-label" id="contact-email-popover-title">CONTACT CHANNEL</p>
+                <code class="email-address">oyt201@naver.com</code>
+                <div class="email-popover-actions">
+                  <button class="email-action" type="button" data-copy-email>Copy email</button>
+                  <a class="email-action email-action-primary" href="mailto:oyt201@naver.com" data-send-email>
+                    Send email <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+                <p class="sr-only" aria-live="polite" data-copy-status></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Designed &amp; built by 오용택.</p>
+        <p><span class="status-dot" aria-hidden="true"></span>Built with HTML · CSS · JavaScript</p>
+        <p>&copy; <span id="current-year">2026</span> 오용택</p>
+      </div>
+    </footer>
+  </body>
+</html>
