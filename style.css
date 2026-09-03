@@ -1999,7 +1999,7 @@ p {
     grid-template-columns: 1fr 1fr;
   }
 
-  .hero-actions .button-primary {
+  .hero-actions .resume-button {
     grid-column: 1 / -1;
   }
 
