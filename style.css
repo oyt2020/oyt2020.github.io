@@ -1605,3 +1605,7 @@ p {
 .case-figure.case-hero-figure {
   margin-top: clamp(56px, 7vw, 96px);
 }
+
+.case-figure + .case-figure {
+  margin-top: 18px;
+}
