@@ -88,7 +88,9 @@
 .case-study-page p code,
 .case-study-page dd code,
 .case-study-page th code,
-.case-study-page td code {
+.case-study-page td code,
+.caption-text code,
+.pipeline figcaption code {
   padding: 0.12em 0.38em;
   border-radius: 3px;
   color: var(--color-text);
@@ -955,6 +957,11 @@
 
 .caption-text {
   min-width: 0;
+}
+
+.caption-text code,
+.pipeline figcaption code {
+  white-space: nowrap;
 }
 
 .caption-text strong {
