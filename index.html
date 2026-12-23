@@ -32,7 +32,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="./style.css" />
-    <link rel="stylesheet" href="./gocker.css" />
+    <link rel="stylesheet" href="./components.css" />
     <script src="./script.js" defer></script>
   </head>
 
@@ -56,10 +56,9 @@
         </button>
 
         <ul class="nav-menu" id="nav-menu">
-          <li><a href="#about">About</a></li>
           <li><a href="#projects">Work</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="#stack">Stack</a></li>
-          <li><a href="#engineering">Engineering</a></li>
           <li><a href="#journey">Journey</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -75,7 +74,7 @@
             <span class="hero-line">조용히, 단단하게 만듭니다.</span>
           </h1>
           <p class="hero-description">
-            안녕하세요, 오용택입니다. 클라우드 인프라를 자동화하고 관측 가능한 운영 환경을 구축해, 개발자가 안정적으로 서비스를 전달할 수 있도록 돕습니다.
+            안녕하세요, 오용택입니다. Kubernetes 위에 배포와 관측 환경을 만들어 팀이 개발에 집중할 수 있게 했고, 지금은 그 아래에서 컨테이너가 어떻게 실행되는지 알기 위해 런타임을 직접 만들고 있습니다.
           </p>
 
           <div class="hero-actions" aria-label="주요 링크">
@@ -116,71 +115,52 @@
               <a class="button button-secondary resume-button" href="./resume.pdf">Resume <span aria-hidden="true">↓</span></a>
             -->
           </div>
-        </div>
-      </section>
 
-      <section class="section" id="about" aria-labelledby="about-title">
-        <div class="container section-layout">
-          <p class="section-index">01 — About</p>
-          <div class="section-body">
-            <h2 id="about-title">운영을 넘어, 더 나은 개발 환경을 설계합니다.</h2>
-            <p class="lead">
-              반복 가능한 배포와 관측 가능한 시스템을 구축해, 동료 개발자가 제품 개발에 집중할 수 있는 환경을 만드는 플랫폼 엔지니어 오용택입니다.
-            </p>
-            <p>
-              선언적 인프라 구성과 GitOps 배포 파이프라인, 관측 가능한 시스템을 바탕으로 운영 복잡도를 낮추는 데
-              관심이 있습니다. 기술 자체보다 문제를 정의하고, 데이터로 원인을 좁혀, 재현 가능한 운영 방식으로
-              연결하는 과정을 중요하게 생각합니다.
-            </p>
-            <ul class="principles" aria-label="엔지니어링 원칙">
-              <li>반복 작업의 자동화</li>
-              <li>장애를 고려한 설계</li>
-              <li>관측과 측정을 통한 개선</li>
-            </ul>
-          </div>
+          <ul class="hero-work" aria-label="대표 프로젝트">
+            <li><a href="./filma.html"><strong>FILMA</strong><span>push 한 번으로 배포되고 상태가 보이는 Kubernetes 플랫폼</span></a></li>
+            <li><a href="./gocker.html"><strong>Gocker</strong><span>컨테이너가 끝날 때까지 책임지는 Go 런타임</span></a></li>
+          </ul>
         </div>
       </section>
 
       <section class="section" id="projects" aria-labelledby="projects-title">
         <div class="container section-layout">
-          <p class="section-index">02 — Selected Work</p>
+          <p class="section-index">01 — Selected Work</p>
           <div class="section-body">
-            <h2 id="projects-title">기술 선택의 이유와 결과를 보여줍니다.</h2>
-            <p>문제 정의부터 자동화, 신뢰성, 결과까지 각 단계에서 무엇을 고민하고 왜 그렇게 결정했는지 정리했습니다.</p>
+            <h2 id="projects-title">플랫폼을 만들고, 그 아래까지 내려갔습니다.</h2>
+            <p>팀의 서비스를 운영하는 Kubernetes 플랫폼과, 그 바닥에서 컨테이너를 실행하는 런타임입니다.</p>
 
             <!-- 대표 프로젝트: 서비스 전체 맥락과 본인의 인프라 기여를 함께 설명합니다. -->
             <article class="project">
-              <p class="project-kicker">Infrastructure / DevOps · 2026</p>
+              <p class="project-kicker">Team Project / Infrastructure · 2026</p>
               <h3>FILMA</h3>
               <p class="project-subtitle">Cloud-Native Recommendation Platform</p>
               <p class="lead">
-                멀티 페르소나 영화 추천 서비스를 안정적으로 배포·운영하기 위해 Kakao Cloud 기반 Kubernetes 인프라와 GitOps 배포 파이프라인, 관측 환경을 구축한 부트캠프 최종 프로젝트입니다.
+                영화 추천 SNS와 AI 챗봇을 만드는 4인 팀에서 인프라를 전담했습니다. 팀원이 코드를 push하면 클러스터에 반영되고, 느려지거나 멈추면 어디가 문제인지 보이는 운영 환경을 만들었습니다.
               </p>
 
-              <figure class="project-figure">
-                <a href="./filma.html">
-                  <img
-                    src="./assets/projects/filma/architecture-cloud.png"
-                    alt="FILMA의 Kakao Cloud 기반 인프라 아키텍처 다이어그램"
-                    loading="lazy"
-                  />
-                </a>
+              <figure class="project-figure pipeline">
+                <p class="step-command">$ git push</p>
+                <ol>
+                  <li class="is-built"><small>GitHub Actions</small><strong>이미지 빌드</strong></li>
+                  <li class="is-built"><small>Helm 저장소</small><strong>새 버전 기록</strong></li>
+                  <li class="is-built"><small>Argo CD</small><strong>자동 반영</strong></li>
+                  <li class="is-target"><small>Kubernetes</small><strong>서비스 실행</strong></li>
+                  <li class="is-built is-lane"><small>Grafana</small><p>메트릭, 로그, 트레이스로 상태와 병목을 확인합니다.</p></li>
+                </ol>
+                <figcaption>팀원이 하는 일은 맨 윗줄뿐입니다. 5~6월 동안 백엔드와 프론트엔드의 이미지 태그가 127번 자동으로 갱신됐습니다.</figcaption>
               </figure>
 
               <ul class="tag-list" aria-label="사용 기술">
-                <li>Kakao Cloud</li><li>Kubernetes</li><li>Helm</li><li>Argo CD</li>
-                <li>GitHub Actions</li><li>Prometheus</li><li>Grafana</li>
+                <li>Kubernetes</li><li>Helm</li><li>Argo CD</li><li>GitHub Actions</li>
+                <li>Prometheus</li><li>Grafana</li><li>OpenTelemetry</li><li>Kakao Cloud</li>
               </ul>
 
               <dl class="project-details">
-                <div><dt>문제</dt><dd>GPU 기반 AI 서비스와 여러 데이터 워크로드를 일관되게 배포하고, 클러스터와 애플리케이션 상태를 확인할 수 있는 운영 환경이 필요했습니다.</dd></div>
-                <div><dt>역할</dt><dd>4인 팀에서 인프라 역할을 맡아 클라우드 네트워크, Kubernetes 워크로드, Helm Chart, GitOps 배포와 관측 환경을 구축했습니다.</dd></div>
-                <div><dt>아키텍처</dt><dd>Kakao Cloud의 퍼블릭·프라이빗 서브넷을 분리하고 Nginx Ingress를 진입점으로 애플리케이션, PostgreSQL, Neo4j, Redis, vLLM 워크로드를 구성했습니다.</dd></div>
-                <div><dt>자동화</dt><dd>GitHub Actions에서 이미지를 빌드·푸시하고 Helm Values의 이미지 태그를 갱신하면, Argo CD가 변경된 구성을 Kubernetes 클러스터에 동기화하도록 구성했습니다.</dd></div>
-                <div><dt>관측</dt><dd>Prometheus와 Grafana로 메트릭을 수집하고 Grafana Alloy, Loki, OpenTelemetry로 로그와 요청 흐름을 확인할 수 있도록 구성했습니다.</dd></div>
-                <div><dt>트러블슈팅</dt><dd>GPU 리소스 미인식, Redis 스케줄링 실패, Loki PVC 바인딩 문제를 런타임·리소스 요청·스토리지 계층으로 나눠 분석하고 해결했습니다.</dd></div>
-                <div><dt>안정성</dt><dd>실제 사용량을 근거로 Resource Request를 조정하고, GPU 드라이버 작업 시 Drain → Maintenance → Uncordon 절차로 노드를 유지보수했습니다.</dd></div>
-                <div><dt>결과</dt><dd>애플리케이션 변경이 이미지 빌드, Helm Values 갱신과 Argo CD 배포로 이어지고 운영 신호를 확인할 수 있는 반복 가능한 흐름을 구축했습니다.</dd></div>
+                <div><dt>문제</dt><dd>웹 서비스와 데이터베이스, GPU 모델 서버를 노드 네 대에서 함께 운영해야 했고, 배포 절차를 모르는 팀원도 배포할 수 있어야 했습니다.</dd></div>
+                <div><dt>해결</dt><dd>클러스터 설치는 14분짜리 워크플로 하나로 끝내고, 배포는 GitHub Actions와 Argo CD가 push부터 클러스터 반영까지 이어받게 했습니다.</dd></div>
+                <div><dt>관측</dt><dd>메트릭, 로그, 트레이스를 Grafana에 모았습니다. 1.44초 걸리던 로그인에서 1.37초가 비밀번호 검증이라는 것도 여기서 찾았습니다.</dd></div>
+                <div><dt>트러블슈팅</dt><dd>CPU가 남는데 뜨지 않는 Pod, 컨테이너에서 보이지 않는 GPU, T4에서 실행되지 않는 모델의 원인을 한 계층씩 내려가 찾았습니다.</dd></div>
               </dl>
 
               <div class="project-links">
@@ -229,58 +209,64 @@ CONTAINER ID  NAME     STATUS   PID    EXIT CODE  CREATED        COMMAND
         </div>
       </section>
 
-      <section class="section" id="stack" aria-labelledby="stack-title">
+      <section class="section" id="about" aria-labelledby="about-title">
         <div class="container section-layout">
-          <p class="section-index">03 — Stack</p>
+          <p class="section-index">02 — About</p>
           <div class="section-body">
-            <h2 id="stack-title">도구보다 문제 해결에 집중합니다.</h2>
-            <p>인프라의 전체 생명주기를 이해하기 위해 학습하고 활용하는 기술입니다.</p>
-
-            <!-- TODO: 아래 <div> 단위를 복사하거나 삭제하여 기술 스택을 수정하세요. -->
-            <dl class="stack-list">
-              <div><dt>Cloud</dt><dd>AWS · KakaoCloud</dd></div>
-              <div><dt>Container</dt><dd>Docker · Kubernetes</dd></div>
-              <div><dt>인프라 자동화 <small>학습 및 개인 실습</small></dt><dd>Terraform · Ansible</dd></div>
-              <div><dt>CI / CD</dt><dd>GitHub Actions</dd></div>
-              <div><dt>OS</dt><dd>Linux</dd></div>
-              <div><dt>Observability</dt><dd>Prometheus · Grafana</dd></div>
-              <div><dt>Language / Script</dt><dd>Golang · Python · Bash</dd></div>
-              <div><dt>Version Control</dt><dd>Git · GitHub</dd></div>
+            <h2 id="about-title">운영을 넘어, 더 나은 개발 환경을 설계합니다.</h2>
+            <p class="lead">
+              기술 자체보다 문제를 정의하고, 데이터로 원인을 좁혀, 재현 가능한 방식으로 남기는 과정을 중요하게 생각합니다. 두 프로젝트에서 지킨 원칙입니다.
+            </p>
+            <dl class="principle-list">
+              <div>
+                <dt>반복 작업의 자동화</dt>
+                <dd>노드마다 접속해 설치하는 대신 클러스터 구축을 워크플로 하나로 묶고, 배포는 push 한 번이면 끝나게 했습니다.</dd>
+                <dd class="principle-source">FILMA</dd>
+              </div>
+              <div>
+                <dt>장애를 고려한 설계</dt>
+                <dd>컨테이너를 만들다 어느 단계에서 멈춰도 목록에 남아 다시 정리할 수 있도록, 기록을 가장 먼저 만들고 가장 나중에 지웁니다.</dd>
+                <dd class="principle-source">Gocker</dd>
+              </div>
+              <div>
+                <dt>관측과 측정을 통한 개선</dt>
+                <dd>CPU 요청량은 실제 사용량을 재서 조정하고, 느린 로그인은 트레이스로 구간을 나눠 원인을 찾았습니다.</dd>
+                <dd class="principle-source">FILMA</dd>
+              </div>
             </dl>
           </div>
         </div>
       </section>
 
-      <section class="section" id="engineering" aria-labelledby="engineering-title">
+      <section class="section" id="stack" aria-labelledby="stack-title">
         <div class="container section-layout">
-          <p class="section-index">04 — Engineering</p>
+          <p class="section-index">03 — Stack</p>
           <div class="section-body">
-            <h2 id="engineering-title">배포부터 관측까지 하나의 운영 흐름으로 연결했습니다.</h2>
-            <p>FILMA에서 직접 구축하고 문제 해결에 활용한 GitOps, Kubernetes, 관측 체계와 운영 원칙입니다.</p>
+            <h2 id="stack-title">도구보다 문제 해결에 집중합니다.</h2>
+            <p>각 기술을 어디에 썼는지 함께 적었습니다.</p>
 
-            <ol class="flow" aria-label="FILMA 코드 변경부터 운영 관측까지의 전달 흐름">
-              <li><small>01</small><strong>코드 변경</strong><span>Git 저장소</span></li>
-              <li><small>02</small><strong>이미지 빌드</strong><span>GitHub Actions · Docker</span></li>
-              <li><small>03</small><strong>Helm 구성 변경</strong><span>이미지 태그 · Values</span></li>
-              <li><small>04</small><strong>Argo CD 동기화</strong><span>GitOps · Kubernetes</span></li>
-              <li><small>05</small><strong>운영 관측</strong><span>메트릭 · 로그 · 분산 추적</span></li>
-            </ol>
-
-            <div class="engineering-grid">
-              <article><span>01</span><h3>Helm 기반 배포 구성</h3><p>애플리케이션별 Chart와 Values를 Git으로 관리해 배포 구성을 검토 가능하고 반복 가능한 형태로 유지했습니다.</p></article>
-              <article><span>02</span><h3>GitOps 배포 자동화</h3><p>GitHub Actions에서 이미지를 빌드하고 Helm Values를 변경하면 Argo CD가 클러스터 상태를 동기화하도록 구성했습니다.</p></article>
-              <article><span>03</span><h3>Observability 기반 문제 진단</h3><p>Prometheus·Grafana·Loki·OpenTelemetry에서 수집한 메트릭, 로그와 분산 추적 데이터로 장애와 지연이 발생한 계층을 좁혔습니다.</p></article>
-              <article><span>04</span><h3>워크로드 특성별 오케스트레이션</h3><p>CPU·GPU 노드를 구분하고 Device Plugin, RuntimeClass, Resource Request와 HPA를 워크로드 특성에 맞게 구성했습니다.</p></article>
-              <article><span>05</span><h3>근거 기반 안정성 개선</h3><p>CPU Request 98%와 실제 사용률 10~25%의 차이를 근거로 요청값을 조정하고, CSI가 없는 환경에서는 Local Volume용 StorageClass와 PV를 구성해 PVC 바인딩 문제를 해결했습니다.</p></article>
-              <article><span>06</span><h3>일관된 운영 절차</h3><p>이미지 빌드, 태그 변경, 배포 동기화와 Discord 상태 알림을 연결해 팀이 동일한 절차로 변경 사항을 전달하도록 했습니다.</p></article>
-            </div>
+            <!-- TODO: 아래 <tr> 단위를 복사하거나 삭제하여 기술 스택을 수정하세요. -->
+            <table class="plain-table is-stacked stack-table">
+              <thead>
+                <tr><th scope="col">분야</th><th scope="col">기술</th><th scope="col">사용한 곳</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">컨테이너</th><td class="stack-tools">Kubernetes · Helm · Docker</td><td>FILMA 클러스터 운영과 배포 구성</td></tr>
+                <tr><th scope="row">배포 자동화</th><td class="stack-tools">GitHub Actions · Argo CD</td><td>FILMA의 GitOps 배포, Gocker의 E2E 테스트</td></tr>
+                <tr><th scope="row">관측</th><td class="stack-tools">Prometheus · Grafana · Loki · Tempo · OpenTelemetry</td><td>FILMA의 메트릭, 로그, 트레이스</td></tr>
+                <tr><th scope="row">언어</th><td class="stack-tools">Go · Python · Bash</td><td>Gocker 구현, FILMA 부하 테스트, 테스트 스크립트</td></tr>
+                <tr><th scope="row">운영체제</th><td class="stack-tools">Linux</td><td>Gocker의 프로세스, 신호, 터미널 처리</td></tr>
+                <tr><th scope="row">클라우드</th><td class="stack-tools">Kakao Cloud · AWS</td><td>FILMA 운영 환경, EC2 실습과 CLF-C02 취득</td></tr>
+                <tr><th scope="row">인프라 자동화</th><td class="stack-tools">Ansible · Terraform</td><td>FILMA 클러스터 설치(Kubespray), Terraform은 개인 실습</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
       <section class="section" id="journey" aria-labelledby="journey-title">
         <div class="container section-layout">
-          <p class="section-index">05 — Journey</p>
+          <p class="section-index">04 — Journey</p>
           <div class="section-body">
             <h2 id="journey-title">배우고, 만들고, 기록합니다.</h2>
             <p>교육과 프로젝트에서 익힌 내용을 자격증과 기술 기록으로 이어가고 있습니다.</p>
@@ -295,8 +281,7 @@ CONTAINER ID  NAME     STATUS   PID    EXIT CODE  CREATED        COMMAND
                 <div class="timeline-content"><h3>FILMA — Cloud-Native Recommendation Platform</h3><p>4인 팀에서 Infrastructure / DevOps 역할을 맡아 Kakao Cloud 기반 Kubernetes 환경과 GitOps 배포·관측 체계를 구축했습니다.</p></div>
               </li>
               <li>
-                <!-- TODO: 자격증의 정확한 취득일을 표시하려면 아래 연도와 datetime 값을 수정하세요. -->
-                <div class="timeline-meta"><time datetime="2026">2026</time><span>자격증</span></div>
+                <div class="timeline-meta"><time datetime="2026-01">2026.01</time><span>자격증</span></div>
                 <div class="timeline-content"><h3>AWS Certified Cloud Practitioner (CLF-C02)</h3></div>
               </li>
               <li>
@@ -318,7 +303,7 @@ CONTAINER ID  NAME     STATUS   PID    EXIT CODE  CREATED        COMMAND
 
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
         <div class="container">
-          <p class="section-index">06 — Contact</p>
+          <p class="section-index">05 — Contact</p>
           <h2 id="contact-title">더 나은 운영 환경을<br />함께 만들 기회를 찾고 있습니다.</h2>
           <p>Platform Engineer와 Cloud Infrastructure 직무의 채용 및 협업 제안을 기다립니다.</p>
           <a class="contact-email" href="mailto:oyt201@naver.com">oyt201@naver.com</a>

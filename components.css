@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Gocker: 상세 페이지(gocker.html)와 목록 카드(index.html)
+   Components: 메인 화면과 프로젝트 상세 페이지가 함께 쓰는 그림, 표, 터미널
    색, 글꼴, 간격은 style.css의 변수를 그대로 쓴다.
    ========================================================================== */
 
@@ -8,6 +8,8 @@
   --font-terminal: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, "Liberation Mono", "Noto Sans KR", monospace;
   --color-terminal: #1a1a1a;
   --color-terminal-accent: #9fd3c0;
+  --color-bar: var(--color-accent);
+  --color-bar-muted: #979287;
 }
 
 .project + .project {
@@ -55,8 +57,15 @@
   background: var(--color-terminal-accent);
 }
 
+/* 로그는 표가 아니므로 옆으로 밀지 않고 줄을 바꾼다 */
+.terminal.is-log pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .terminal figcaption,
-.runtime-map figcaption {
+.step-map figcaption,
+.image-figure figcaption {
   align-items: baseline;
   padding: 16px 20px;
   font-family: var(--font-sans);
@@ -65,20 +74,21 @@
 }
 
 .project-figure.terminal figcaption {
+  padding-inline: clamp(20px, 3vw, 34px);
   color: var(--color-muted);
 }
 
 /* 캡션의 왼쪽 끝을 그림 내용의 왼쪽 끝에 맞춘다 */
-.gocker-page .case-figure figcaption {
+.case-study-page .case-figure figcaption {
   padding-inline: clamp(20px, 3vw, 34px);
 }
 
 /* Inline code --------------------------------------------------------------- */
 
-.gocker-page p code,
-.gocker-page dd code,
-.gocker-page th code,
-.gocker-page td code {
+.case-study-page p code,
+.case-study-page dd code,
+.case-study-page th code,
+.case-study-page td code {
   padding: 0.12em 0.38em;
   border-radius: 3px;
   color: var(--color-text);
@@ -87,9 +97,10 @@
   font-size: 0.88em;
 }
 
-/* FIG 01: 명령 한 줄이 컨테이너가 되기까지 ----------------------------------- */
+/* 단계 그림: 명령 한 줄이 결과에 이르기까지 ----------------------------------
+   .is-built 직접 만든 단계 / .is-target 도착점 / .is-lane 전체를 받치는 줄 */
 
-.runtime-command {
+.step-command {
   margin: 0;
   padding: 18px clamp(20px, 3vw, 34px);
   color: #ffffff;
@@ -98,7 +109,7 @@
   font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
 }
 
-.runtime-steps {
+.step-list {
   --gap: clamp(28px, 3.4vw, 44px);
   --drop: 30px;
   display: grid;
@@ -109,7 +120,7 @@
   list-style: none;
 }
 
-.runtime-steps li {
+.step-list li {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -119,32 +130,32 @@
   background: var(--color-bg);
 }
 
-.runtime-steps small {
+.step-list small {
   color: var(--color-faint);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
 }
 
-.runtime-steps strong {
+.step-list strong {
   margin: 4px 0 8px;
   font-size: 1.1875rem;
   line-height: 1.4;
 }
 
-.runtime-steps p {
+.step-list p {
   margin: 0 0 18px;
   font-size: 0.9375rem;
   line-height: 1.6;
 }
 
-.runtime-items {
+.step-items {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-top: auto;
 }
 
-.runtime-steps code {
+.step-list code {
   padding: 3px 7px;
   border-radius: 3px;
   background: var(--color-bg-deep);
@@ -152,23 +163,23 @@
   font-size: 0.8125rem;
 }
 
-.runtime-steps .is-built {
+.step-list .is-built {
   border-color: var(--color-accent);
   color: #ffffff;
   background: var(--color-accent);
 }
 
-.runtime-steps .is-built small,
-.runtime-steps .is-built p {
+.step-list .is-built small,
+.step-list .is-built p {
   color: rgba(255, 255, 255, 0.86);
 }
 
-.runtime-steps .is-built code {
+.step-list .is-built code {
   background: rgba(255, 255, 255, 0.16);
 }
 
 /* 단계 사이의 화살표. 테두리 1px만큼 더 밀어야 두 상자 사이의 한가운데에 온다. */
-.runtime-steps li:nth-child(-n + 3)::after {
+.step-list li:nth-child(-n + 3)::after {
   position: absolute;
   top: 50%;
   left: calc(100% + 1px);
@@ -181,8 +192,8 @@
   content: "→";
 }
 
-/* 위쪽 줄은 만드는 과정, 아래쪽 줄은 끝날 때까지의 관리이고, 둘 다 오른쪽의 컨테이너로 모인다 */
-.runtime-steps .is-container {
+/* 위쪽 줄은 순서대로 이어지는 단계, 아래쪽 줄은 끝까지 함께 가는 관리이고, 둘 다 오른쪽의 도착점으로 모인다 */
+.step-list .is-target {
   grid-row: 1 / span 2;
   grid-column: 4;
   padding: 24px;
@@ -193,17 +204,17 @@
   outline-offset: -9px;
 }
 
-.runtime-steps .is-container small {
+.step-list .is-target small {
   color: var(--color-terminal-accent);
 }
 
-.runtime-steps .is-container strong {
+.step-list .is-target strong {
   font-family: var(--font-terminal);
   font-size: 1.5rem;
   font-weight: 500;
 }
 
-.runtime-steps .is-container dl {
+.step-list .is-target dl {
   display: grid;
   gap: 4px;
   margin: auto 0;
@@ -212,36 +223,36 @@
   line-height: 1.7;
 }
 
-.runtime-steps .is-container dl div {
+.step-list .is-target dl div {
   display: grid;
   grid-template-columns: 8ch minmax(0, 1fr);
   gap: 14px;
 }
 
-.runtime-steps .is-container dt {
+.step-list .is-target dt {
   color: #a19d93;
 }
 
-.runtime-steps .is-container dd {
+.step-list .is-target dd {
   margin: 0;
 }
 
-.runtime-steps .is-container p {
+.step-list .is-target p {
   margin: 0;
   color: #cfccc4;
   font-size: 0.8125rem;
 }
 
-.runtime-steps .is-shim {
+.step-list .is-lane {
   grid-row: 2;
   grid-column: 1 / span 3;
 }
 
-.runtime-steps .is-shim p {
+.step-list .is-lane p {
   margin: 4px 0 0;
 }
 
-.runtime-steps .is-shim::after {
+.step-list .is-lane::after {
   position: absolute;
   top: calc(50% - 1px);
   left: calc(100% + 1px);
@@ -251,7 +262,7 @@
   content: "";
 }
 
-/* 01 Overview: 구현 범위 ---------------------------------------------------- */
+/* Gocker 01: 구현 범위 ------------------------------------------------------ */
 
 .layer-map {
   margin-bottom: clamp(38px, 5vw, 64px);
@@ -310,19 +321,19 @@
   color: rgba(255, 255, 255, 0.82);
 }
 
-.gocker-page .case-summary-grid p {
+.case-study-page .case-summary-grid p {
   font-size: 0.9375rem;
 }
 
-/* 02 Problem: 누가 부모로 남는가 -------------------------------------------- */
+/* 나란히 놓고 비교하는 두 칸 ------------------------------------------------ */
 
-.handoff {
+.panel-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
-.handoff-panel {
+.panel {
   display: flex;
   flex-direction: column;
   padding: clamp(24px, 3vw, 38px);
@@ -331,21 +342,21 @@
   background: var(--color-surface);
 }
 
-.handoff-panel.is-current {
+.panel.is-current {
   border-color: var(--color-accent);
 }
 
-.handoff-panel > span {
+.panel > span {
   color: var(--color-faint);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
 }
 
-.handoff-panel.is-current > span {
+.panel.is-current > span {
   color: var(--color-accent);
 }
 
-.handoff-panel h3 {
+.panel h3 {
   margin: 8px 0 28px;
   font-size: clamp(1.25rem, 2vw, 1.5rem);
 }
@@ -420,7 +431,7 @@
   line-height: 1.65;
 }
 
-.handoff-result {
+.panel-result {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 6px 20px;
@@ -429,18 +440,18 @@
   border-top: 1px solid var(--color-border);
 }
 
-.handoff-result b {
+.panel-result b {
   font-family: var(--font-mono);
   font-size: 1.0625rem;
   font-weight: 500;
   white-space: nowrap;
 }
 
-.handoff-panel.is-current .handoff-result b {
+.panel.is-current .panel-result b {
   color: var(--color-accent);
 }
 
-.handoff-result p {
+.panel-result p {
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.65;
@@ -509,6 +520,12 @@
   padding-right: 0;
 }
 
+.plain-table th small {
+  color: var(--color-faint);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
 .section-note {
   margin: 22px 0 0;
   font-size: 0.9375rem;
@@ -521,18 +538,20 @@
   font-weight: 500;
 }
 
-.section-note a {
+.section-note a,
+.choice-list dd a {
   color: var(--color-text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
-.section-note a:hover {
+.section-note a:hover,
+.choice-list dd a:hover {
   color: var(--color-accent);
 }
 
-/* 03 Decisions -------------------------------------------------------------- */
+/* 설계 결정: 왼쪽에 질문과 선택, 오른쪽에 이유 ------------------------------- */
 
 .choice-list {
   margin: 0;
@@ -592,14 +611,22 @@
   line-height: 1.75;
 }
 
-/* 04 Troubleshooting -------------------------------------------------------- */
+/* 문제 해결 사례의 근거 ------------------------------------------------------ */
 
-.gocker-page .incident-flow p {
+.case-study-page .incident-flow p {
   font-size: 0.9375rem;
 }
 
+.case-study-page .incident-flow code {
+  white-space: nowrap;
+}
+
 .incident-evidence {
-  padding: clamp(24px, 3vw, 38px);
+  padding: clamp(26px, 3vw, 38px);
+}
+
+.incident-card > .terminal pre {
+  padding-inline: clamp(26px, 3vw, 38px);
 }
 
 .trial {
@@ -658,7 +685,7 @@
   border-bottom: 0;
 }
 
-/* 05 Verification ----------------------------------------------------------- */
+/* 숫자 네 개 ---------------------------------------------------------------- */
 
 .stat-row {
   display: grid;
@@ -694,14 +721,33 @@
   letter-spacing: 0;
 }
 
-.gocker-page .case-section > .container > .terminal {
+.stat-row .stat-note {
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+
+.case-study-page .case-section > .container > .terminal {
   margin-top: clamp(38px, 5vw, 56px);
 }
 
-/* 06 Result ----------------------------------------------------------------- */
+.case-study-page .case-section > .container > .case-section-heading + .terminal {
+  margin-top: 0;
+}
 
-.gocker-page .case-result .section-index {
+/* 마무리와 다음 단계 --------------------------------------------------------- */
+
+.case-study-page .case-result .section-index {
   margin-bottom: 28px;
+}
+
+.result-note {
+  max-width: 860px;
+  margin-top: clamp(44px, 6vw, 72px);
 }
 
 .roadmap {
@@ -722,14 +768,347 @@
   color: var(--color-faint);
 }
 
+/* 표 안의 막대 ---------------------------------------------------------------
+   값은 --value에 넣는다. 숫자는 항상 글자로 함께 보여 준다. */
+
+.meter {
+  display: grid;
+  grid-template-columns: 4ch minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+.meter i {
+  height: 12px;
+  background: linear-gradient(var(--color-bg-deep), var(--color-bg-deep));
+}
+
+.meter i::before,
+.bar-list div::after {
+  display: block;
+  width: var(--value);
+  min-width: 2px;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-bar);
+  content: "";
+}
+
+.meter.is-muted i::before,
+.bar-list .is-muted::after {
+  background: var(--color-bar-muted);
+}
+
+.bar-list {
+  display: grid;
+  gap: 18px;
+  margin: 0 0 28px;
+}
+
+.bar-list div {
+  display: grid;
+  grid-template-rows: auto 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px 16px;
+  align-items: baseline;
+}
+
+.bar-list div::before {
+  grid-area: 2 / 1 / 3 / -1;
+  height: 10px;
+  background: var(--color-bg-deep);
+  content: "";
+}
+
+.bar-list div::after {
+  grid-area: 2 / 1 / 3 / -1;
+  height: 10px;
+}
+
+.bar-list dt {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.bar-list dt code {
+  margin-left: 4px;
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.bar-list dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+/* FILMA 표의 열 너비 --------------------------------------------------------- */
+
+.scope-table th:first-child,
+.signal-table th:first-child {
+  width: 14%;
+}
+
+.scope-table th:nth-child(2) {
+  width: 50%;
+}
+
+.signal-table th:nth-child(2),
+.signal-table th:nth-child(3) {
+  width: 27%;
+}
+
+.meter-table th:first-child {
+  width: 16%;
+}
+
+.meter-table th:not(:first-child) {
+  width: 42%;
+}
+
+.meter-table td {
+  vertical-align: middle;
+}
+
+/* 두 막대는 같은 눈금이므로 사이 간격을 반씩 나눠 전체 길이를 똑같이 맞춘다 */
+.meter-table tr > :nth-child(2) {
+  padding-right: clamp(10px, 2vw, 28px);
+}
+
+.meter-table tr > :nth-child(3) {
+  padding-left: clamp(10px, 2vw, 28px);
+}
+
+.layer-table th:first-child {
+  width: 24%;
+}
+
+.layer-table th:nth-child(2) {
+  width: 38%;
+}
+
+.layer-table th:nth-child(3) {
+  width: 19%;
+}
+
+.key-table th:first-child {
+  width: 12%;
+}
+
+.key-table th:nth-child(2),
+.key-table th:nth-child(3) {
+  width: 31%;
+}
+
+.key-table td:nth-child(2) code {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-faint);
+}
+
+.incident-evidence > .section-note {
+  margin-top: 26px;
+}
+
+/* 원본 캡처로 가는 링크 ------------------------------------------------------ */
+
+.evidence-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  align-items: baseline;
+  margin: 0;
+  padding: 14px clamp(26px, 3vw, 38px);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-faint);
+  font-size: 0.875rem;
+}
+
+.evidence-links a {
+  padding: 4px 0;
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.evidence-links a:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+/* 그림 파일 ----------------------------------------------------------------- */
+
+.image-figure a {
+  min-height: 0;
+  background: var(--color-surface);
+}
+
+.image-figure img {
+  max-height: none;
+}
+
+.caption-text {
+  min-width: 0;
+}
+
+.caption-text strong {
+  display: block;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.scroll-hint {
+  display: none;
+  font-style: normal;
+}
+
+.image-figure.is-diagram a {
+  padding: clamp(14px, 2vw, 24px);
+}
+
+.evidence-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.evidence-pair .case-figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.evidence-pair a {
+  flex: 1;
+}
+
+.evidence-pair img {
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+/* 메인 화면의 배포 흐름 ------------------------------------------------------ */
+
+.pipeline ol {
+  --gap: 28px;
+  --drop: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--drop) var(--gap);
+  margin: 0;
+  padding: clamp(24px, 3vw, 34px) clamp(20px, 3vw, 34px) clamp(8px, 1vw, 12px);
+  list-style: none;
+}
+
+.pipeline li {
+  position: relative;
+  padding: 16px 14px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  color: #ffffff;
+  background: var(--color-accent);
+}
+
+.pipeline small {
+  display: block;
+  color: rgba(255, 255, 255, 0.86);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.pipeline strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.pipeline li:nth-child(-n + 3)::after {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 1px);
+  width: var(--gap);
+  transform: translateY(-50%);
+  color: var(--color-faint);
+  font-size: 1.125rem;
+  line-height: 1;
+  text-align: center;
+  content: "→";
+}
+
+.pipeline .is-target {
+  border-color: var(--color-terminal);
+  background: var(--color-terminal);
+}
+
+.pipeline .is-target small {
+  color: var(--color-terminal-accent);
+}
+
+/* 도착점에서 관측 줄로 내려오는 선 */
+.pipeline .is-target::after {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: calc(50% - 1px);
+  width: 2px;
+  height: var(--drop);
+  background: var(--color-accent);
+  content: "";
+}
+
+.pipeline .is-lane {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 4px 16px;
+  align-items: baseline;
+}
+
+.pipeline .is-lane p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.pipeline figcaption {
+  padding: 16px clamp(20px, 3vw, 34px) 20px;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+/* 메인 화면의 기술 표 */
+.stack-table {
+  margin-top: 36px;
+}
+
+.stack-table th:first-child {
+  width: 23%;
+}
+
+.stack-table th:nth-child(2) {
+  width: 37%;
+}
+
+.stack-table td.stack-tools {
+  color: var(--color-text);
+}
+
 /* Responsive ---------------------------------------------------------------- */
 
 @media (max-width: 980px) {
-  .runtime-steps {
+  .step-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .runtime-steps li:nth-child(3)::after {
+  .step-list li:nth-child(3)::after {
     top: calc(100% + 1px);
     left: 0;
     width: 100%;
@@ -739,7 +1118,7 @@
     content: "↓";
   }
 
-  .runtime-steps .is-container {
+  .step-list .is-target {
     display: grid;
     grid-row: 2;
     grid-column: 1 / -1;
@@ -748,34 +1127,34 @@
     align-items: center;
   }
 
-  .runtime-steps .is-container small {
+  .step-list .is-target small {
     align-self: end;
   }
 
-  .runtime-steps .is-container strong {
+  .step-list .is-target strong {
     align-self: start;
     margin-bottom: 0;
   }
 
-  .runtime-steps .is-container dl,
-  .runtime-steps .is-container p {
+  .step-list .is-target dl,
+  .step-list .is-target p {
     grid-row: 1 / span 2;
   }
 
-  .runtime-steps .is-container dl {
+  .step-list .is-target dl {
     grid-column: 2;
   }
 
-  .runtime-steps .is-container p {
+  .step-list .is-target p {
     grid-column: 3;
   }
 
-  .runtime-steps .is-shim {
+  .step-list .is-lane {
     grid-row: 3;
     grid-column: 1 / -1;
   }
 
-  .runtime-steps .is-shim::after {
+  .step-list .is-lane::after {
     top: calc(-1px - var(--drop));
     left: calc(50% - 1px);
     width: 2px;
@@ -801,44 +1180,44 @@
 }
 
 @media (max-width: 760px) {
-  .runtime-steps {
+  .step-list {
     --drop: 26px;
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .runtime-steps li {
+  .step-list li {
     padding: 14px 16px;
   }
 
   /* 담당과 결과물을 한 줄에 놓아 높이를 줄인다 */
-  .runtime-steps li:nth-child(-n + 3) {
+  .step-list li:nth-child(-n + 3) {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 0 12px;
     align-items: center;
   }
 
-  .runtime-steps li:nth-child(-n + 3) .runtime-items {
+  .step-list li:nth-child(-n + 3) .step-items {
     grid-row: 1;
     grid-column: 2;
     justify-content: flex-end;
     margin: 0;
   }
 
-  .runtime-steps li:nth-child(-n + 3) strong,
-  .runtime-steps li:nth-child(-n + 3) p {
+  .step-list li:nth-child(-n + 3) strong,
+  .step-list li:nth-child(-n + 3) p {
     grid-column: 1 / -1;
   }
 
-  .runtime-steps li:nth-child(-n + 3) strong {
+  .step-list li:nth-child(-n + 3) strong {
     margin-bottom: 2px;
   }
 
-  .runtime-steps li:nth-child(-n + 3) p {
+  .step-list li:nth-child(-n + 3) p {
     margin: 0;
   }
 
-  .runtime-steps li:nth-child(-n + 3)::after {
+  .step-list li:nth-child(-n + 3)::after {
     top: calc(100% + 1px);
     left: 0;
     width: 100%;
@@ -848,27 +1227,27 @@
     content: "↓";
   }
 
-  .runtime-steps .is-container {
+  .step-list .is-target {
     display: flex;
     grid-row: auto;
     align-items: stretch;
     padding: 24px;
   }
 
-  .runtime-steps .is-container small,
-  .runtime-steps .is-container strong {
+  .step-list .is-target small,
+  .step-list .is-target strong {
     align-self: auto;
   }
 
-  .runtime-steps .is-container dl {
+  .step-list .is-target dl {
     margin: 10px 0 14px;
   }
 
-  .runtime-steps .is-shim {
+  .step-list .is-lane {
     grid-row: auto;
   }
 
-  .handoff {
+  .panel-pair {
     grid-template-columns: 1fr;
   }
 
@@ -883,11 +1262,162 @@
   .roadmap {
     grid-template-columns: 1fr;
   }
+
+  .stat-row .stat-note {
+    font-size: 0.875rem;
+  }
+
+  /* 넓은 그림은 줄이지 않고 옆으로 밀어 본다 */
+  .image-figure.is-wide a {
+    display: block;
+    overflow-x: auto;
+    place-items: start;
+  }
+
+  .image-figure.is-wide img {
+    width: 860px;
+    max-width: none;
+  }
+
+  .image-figure.is-wide .scroll-hint {
+    display: inline;
+    color: var(--color-faint);
+  }
+
+  .evidence-pair {
+    grid-template-columns: 1fr;
+  }
+
+  /* 표를 한 줄씩 쌓는다. 열 이름은 data-label로 붙인다. */
+  .is-stacked thead {
+    display: none;
+  }
+
+  .is-stacked,
+  .is-stacked tbody,
+  .is-stacked tr,
+  .is-stacked th,
+  .is-stacked td {
+    display: block;
+    width: auto;
+  }
+
+  .plain-table.is-stacked tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .plain-table.is-stacked tbody th,
+  .plain-table.is-stacked tbody td {
+    width: auto;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .plain-table.is-stacked td {
+    margin-top: 4px;
+  }
+
+  .meter-table th:first-child {
+    width: 22%;
+  }
+
+  .meter-table th:not(:first-child) {
+    width: 39%;
+  }
+
+  .meter {
+    gap: 8px;
+  }
+
+  .is-stacked td[data-label] {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .incident-evidence .is-stacked tr:first-child {
+    padding-top: 0;
+  }
+
+  .incident-evidence .is-stacked tr:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .is-stacked td[data-label] > code {
+    justify-self: start;
+  }
+
+  .key-table td[data-label] {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  /* 처음과 수정 후를 한 줄에 나란히 놓는다 */
+  .layer-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+
+  .layer-table th,
+  .layer-table td:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
+  .layer-table td[data-label] {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .is-stacked td[data-label]::before {
+    color: var(--color-faint);
+    font-size: 0.8125rem;
+    line-height: 1.85;
+    content: attr(data-label);
+  }
+
+  .pipeline ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pipeline li:not(.is-lane) {
+    display: grid;
+    grid-template-columns: 8.5em minmax(0, 1fr);
+    align-items: baseline;
+    padding: 12px 16px;
+  }
+
+  .pipeline strong {
+    margin: 0;
+  }
+
+  .pipeline li:nth-child(-n + 3)::after {
+    top: calc(100% + 1px);
+    left: 0;
+    width: 100%;
+    height: var(--drop);
+    transform: none;
+    line-height: var(--drop);
+    content: "↓";
+  }
+
+  .pipeline .is-lane {
+    flex-direction: column;
+    padding: 12px 16px 14px;
+  }
 }
 
 @media (max-width: 520px) {
   .terminal pre {
     font-size: 0.75rem;
+  }
+
+  /* 막대가 너무 짧아지지 않게 숫자를 위로 올린다 */
+  .meter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
   }
 
   .terminal figcaption {
@@ -912,11 +1442,11 @@
     font-size: 0.75rem;
   }
 
-  .gocker-page .layer-map figcaption {
+  .case-study-page .layer-map figcaption {
     padding-inline: 14px;
   }
 
-  .handoff-result {
+  .panel-result {
     grid-template-columns: 1fr;
   }
 

@@ -27,11 +27,11 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="./style.css" />
-    <link rel="stylesheet" href="./gocker.css" />
+    <link rel="stylesheet" href="./components.css" />
     <script src="./script.js" defer></script>
   </head>
 
-  <body class="case-study-page gocker-page">
+  <body class="case-study-page">
     <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
     <header class="site-header">
@@ -94,28 +94,28 @@
             </dl>
           </div>
 
-          <figure class="case-figure case-hero-figure runtime-map">
-            <p class="runtime-command">$ gocker run -d nginx</p>
-            <ol class="runtime-steps">
+          <figure class="case-figure case-hero-figure step-map">
+            <p class="step-command">$ gocker run -d nginx</p>
+            <ol class="step-list">
               <li class="is-built">
                 <small>gocker</small>
                 <strong>이미지 내려받기</strong>
                 <p>레지스트리에서 받아 digest로 검증합니다.</p>
-                <span class="runtime-items"><code>nginx:latest</code></span>
+                <span class="step-items"><code>nginx:latest</code></span>
               </li>
               <li class="is-built">
                 <small>gocker</small>
                 <strong>OCI 번들 준비</strong>
                 <p>실행할 파일과 설정을 만듭니다.</p>
-                <span class="runtime-items"><code>rootfs/</code><code>config.json</code></span>
+                <span class="step-items"><code>rootfs/</code><code>config.json</code></span>
               </li>
               <li>
                 <small>runc</small>
                 <strong>컨테이너 생성</strong>
                 <p>커널의 격리 기능으로 프로세스를 만듭니다.</p>
-                <span class="runtime-items"><code>create</code><code>start</code></span>
+                <span class="step-items"><code>create</code><code>start</code></span>
               </li>
-              <li class="is-container">
+              <li class="is-target">
                 <small>컨테이너</small>
                 <strong>nginx</strong>
                 <dl>
@@ -125,7 +125,7 @@
                 </dl>
                 <p>PID, Mount, UTS, IPC, Network가 호스트와 분리됩니다.</p>
               </li>
-              <li class="is-built is-shim">
+              <li class="is-built is-lane">
                 <small>gocker shim</small>
                 <p>컨테이너가 끝날 때까지 부모로 남아 출력과 종료 코드를 기록합니다.</p>
               </li>
@@ -199,8 +199,8 @@
             </p>
           </div>
 
-          <div class="handoff">
-            <article class="handoff-panel">
+          <div class="panel-pair">
+            <article class="panel">
               <span>이전</span>
               <h3>부모가 먼저 사라집니다</h3>
               <ol class="handoff-steps">
@@ -208,10 +208,10 @@
                 <li><strong>runc create <em>종료</em></strong><p>컨테이너 프로세스를 만들고 끝납니다.</p></li>
                 <li class="is-alive"><strong>컨테이너 <em>실행 중</em></strong><p>부모를 잃고 호스트의 PID&nbsp;1에 입양됩니다.</p></li>
               </ol>
-              <div class="handoff-result"><b>exitCode: null</b><p>종료 코드가 PID&nbsp;1에서 버려집니다.</p></div>
+              <div class="panel-result"><b>exitCode: null</b><p>종료 코드가 PID&nbsp;1에서 버려집니다.</p></div>
             </article>
 
-            <article class="handoff-panel is-current">
+            <article class="panel is-current">
               <span>v0.4.0</span>
               <h3>shim이 부모로 남습니다</h3>
               <ol class="handoff-steps">
@@ -219,7 +219,7 @@
                 <li class="is-alive"><strong>gocker shim <em>끝까지 대기</em></strong><p>runc로 컨테이너를 만들고 부모로 남습니다.</p></li>
                 <li class="is-alive"><strong>컨테이너 <em>실행 중</em></strong><p>shim에 입양되어 실행됩니다.</p></li>
               </ol>
-              <div class="handoff-result"><b>exitCode: 7</b><p>shim이 종료 코드를 받아 기록합니다.</p></div>
+              <div class="panel-result"><b>exitCode: 7</b><p>shim이 종료 코드를 받아 기록합니다.</p></div>
             </article>
           </div>
 

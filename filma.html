@@ -28,6 +28,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./components.css" />
     <script src="./script.js" defer></script>
   </head>
 
@@ -71,8 +72,8 @@
               <h1 id="case-title">FILMA</h1>
               <p class="case-subtitle">Cloud-Native Recommendation Platform</p>
               <p class="case-lead">
-                멀티 페르소나 영화 추천 서비스를 안정적으로 배포하고 운영하기 위해 Kakao Cloud 기반
-                Kubernetes 인프라, GitOps CI/CD, Observability 환경을 구축했습니다.
+                영화 추천 SNS와 AI 챗봇을 만드는 4인 팀에서 인프라를 전담했습니다. 팀원이 코드를 push하면 클러스터에
+                반영되고, 느려지거나 멈추면 어디가 문제인지 보이는 운영 환경을 Kubernetes 위에 만들었습니다.
               </p>
 
               <div class="case-actions" aria-label="프로젝트 외부 링크">
@@ -88,21 +89,47 @@
             <dl class="case-meta" aria-label="프로젝트 정보">
               <div><dt>기간</dt><dd>2026.05 — 2026.06</dd></div>
               <div><dt>팀</dt><dd>4명</dd></div>
-              <div><dt>역할</dt><dd>Infrastructure / DevOps</dd></div>
-              <div><dt>범위</dt><dd>Cloud · Kubernetes · GitOps · Observability</dd></div>
+              <div><dt>역할</dt><dd>Infrastructure / DevOps 전담</dd></div>
+              <div><dt>환경</dt><dd>Kakao Cloud · Kubernetes 노드 4대</dd></div>
             </dl>
           </div>
 
-          <figure class="case-figure case-hero-figure">
-            <a href="./assets/projects/filma/architecture-cloud.png" target="_blank" aria-label="FILMA 클라우드 아키텍처 크게 보기">
-              <img
-                src="./assets/projects/filma/architecture-cloud.png"
-                alt="Kakao Cloud VPC에서 퍼블릭 및 프라이빗 서브넷과 Kubernetes 노드를 분리한 FILMA 클라우드 아키텍처"
-                width="1117"
-                height="1084"
-              />
-            </a>
-            <figcaption><span>FIG 01</span>Kakao Cloud 네트워크와 Kubernetes 노드 구성</figcaption>
+          <figure class="case-figure case-hero-figure step-map">
+            <p class="step-command">$ git push</p>
+            <ol class="step-list">
+              <li class="is-built">
+                <small>GitHub Actions</small>
+                <strong>이미지 빌드</strong>
+                <p>코드로 이미지를 만들어 Docker Hub에 올립니다.</p>
+                <span class="step-items"><code>image:711bd85</code></span>
+              </li>
+              <li class="is-built">
+                <small>Helm 저장소</small>
+                <strong>새 버전 기록</strong>
+                <p>배포할 이미지 태그를 Git에 커밋합니다.</p>
+                <span class="step-items"><code>tag: 711bd85</code></span>
+              </li>
+              <li class="is-built">
+                <small>Argo CD</small>
+                <strong>자동 반영</strong>
+                <p>Git과 다른 부분을 찾아 클러스터를 맞춥니다.</p>
+                <span class="step-items"><code>Synced</code><code>Healthy</code></span>
+              </li>
+              <li class="is-target">
+                <small>Kubernetes</small>
+                <strong>노드 4대</strong>
+                <dl>
+                  <div><dt>CPU ×3</dt><dd>React, FastAPI, Redis, Argo CD, 관측 도구</dd></div>
+                  <div><dt>GPU ×1</dt><dd>PostgreSQL, Neo4j, Qwen</dd></div>
+                </dl>
+                <p>모두 프라이빗 서브넷</p>
+              </li>
+              <li class="is-built is-lane">
+                <small>Grafana</small>
+                <p>Prometheus, Loki, Tempo에 모은 메트릭, 로그, 트레이스로 상태와 병목을 확인합니다.</p>
+              </li>
+            </ol>
+            <figcaption><span>FIG 01</span>push 한 번이 서비스에 반영되기까지. 팀원이 하는 일은 맨 윗줄뿐이고, 초록색이 제가 만든 자동화입니다.</figcaption>
           </figure>
         </div>
       </section>
@@ -111,36 +138,32 @@
         <div class="container">
           <div class="case-section-heading">
             <p class="section-index">01 / OVERVIEW</p>
-            <h2 id="overview-title">서비스 개발을 지탱하는<br />운영 기반을 만들었습니다.</h2>
+            <h2 id="overview-title">빈 VM에서 시작해<br />배포와 관측까지 이었습니다.</h2>
             <p>
-              애플리케이션 기능 구현보다 인프라 영역에 집중해 네트워크, 워크로드 배치, 배포 자동화,
-              메트릭·로그 수집과 장애 대응 경로를 설계했습니다.
+              팀원이 기능 개발에 집중하는 동안 클러스터를 세우고, 배포와 관측, GPU 서빙 환경까지 서비스가 올라갈
+              기반을 만들었습니다.
             </p>
           </div>
 
-          <div class="case-summary-grid">
-            <article>
-              <span>문제</span>
-              <h3>서로 다른 워크로드</h3>
-              <p>웹 서비스, PostgreSQL, Neo4j, Redis와 GPU 기반 vLLM을 하나의 플랫폼에서 안정적으로 운영해야 했습니다.</p>
-            </article>
-            <article>
-              <span>역할</span>
-              <h3>Infrastructure / DevOps</h3>
-              <p>4인 팀에서 인프라 역할을 맡아 클라우드 네트워크, Kubernetes 워크로드, Helm Chart, GitOps 배포와 관측 환경을 구축했습니다.</p>
-            </article>
-            <article>
-              <span>결과</span>
-              <h3>반복 가능한 운영 흐름</h3>
-              <p>코드 변경부터 이미지 빌드와 GitOps 배포, 운영 신호 확인까지 이어지는 반복 가능한 흐름을 구축했습니다. OpenTelemetry 분산 추적으로 로그인 요청의 지연 구간도 식별했습니다.</p>
-            </article>
-          </div>
+          <dl class="stat-row">
+            <div><dt>클러스터 설치</dt><dd>14<small>분</small></dd><dd class="stat-note">워크플로를 한 번 실행해 노드 4대를 구성했습니다.</dd></div>
+            <div><dt>자동 배포</dt><dd>127<small>회</small></dd><dd class="stat-note">5~6월에 CI가 백엔드와 프론트엔드의 이미지 태그를 갱신한 횟수입니다.</dd></div>
+            <div><dt>부하 대응</dt><dd>5→10<small>개</small></dd><dd class="stat-note">부하가 오르자 백엔드 Pod가 자동으로 늘어났습니다.</dd></div>
+            <div><dt>병목 추적</dt><dd>95<small>%</small></dd><dd class="stat-note">느린 로그인의 대부분이 비밀번호 검증임을 찾았습니다.</dd></div>
+          </dl>
 
-          <div class="case-stack" aria-label="FILMA 핵심 기술">
-            <span>Kakao Cloud</span><span>Kubernetes</span><span>Docker</span><span>Helm</span>
-            <span>GitHub Actions</span><span>Argo CD</span><span>Prometheus</span><span>Grafana</span>
-            <span>Loki</span><span>OpenTelemetry</span>
-          </div>
+          <h3 class="sub-heading">맡은 일과 사용한 도구</h3>
+          <table class="plain-table is-stacked scope-table">
+            <thead>
+              <tr><th scope="col">영역</th><th scope="col">만든 것</th><th scope="col">도구</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">클러스터</th><td>프라이빗 서브넷의 노드 4대에 Kubernetes를 설치하는 워크플로</td><td>Kubespray, Ansible, GitHub Actions</td></tr>
+              <tr><th scope="row">배포</th><td>이미지 빌드부터 클러스터 반영, 결과 알림까지 이어지는 파이프라인</td><td>GitHub Actions, Helm, Argo CD</td></tr>
+              <tr><th scope="row">관측</th><td>메트릭, 로그, 트레이스 수집과 대시보드, 에러 알림</td><td>Prometheus, Loki, Tempo, Alloy, OpenTelemetry, Grafana</td></tr>
+              <tr><th scope="row">GPU 서빙</th><td>Pod가 GPU를 할당받아 모델을 실행하는 환경</td><td>NVIDIA Container Toolkit, Device Plugin, vLLM</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -148,33 +171,14 @@
         <div class="container">
           <div class="case-section-heading">
             <p class="section-index">02 / ARCHITECTURE</p>
-            <h2 id="architecture-title">네트워크 경계와 워크로드 특성을 기준으로 분리했습니다.</h2>
+            <h2 id="architecture-title">들어오는 길은 하나로,<br />노드의 역할은 둘로 나눴습니다.</h2>
             <p>
-              외부 트래픽은 Load Balancer와 Nginx Ingress를 통해 진입하고, 애플리케이션과 데이터·GPU
-              워크로드는 Kubernetes 내부 서비스로 연결했습니다.
+              외부 요청은 퍼블릭 서브넷의 Nginx만 거쳐 들어오고, 노드는 모두 프라이빗 서브넷에 있습니다. 웹과 운영
+              도구는 CPU 노드가, 모델과 데이터베이스는 GPU 노드가 맡습니다.
             </p>
           </div>
 
-          <div class="decision-list" aria-label="주요 아키텍처 결정">
-            <article><span>01</span><strong>네트워크 경계 분리</strong><p>퍼블릭·프라이빗 서브넷을 분리하고 관리 및 서비스 트래픽의 경계를 구분했습니다.</p></article>
-            <article><span>02</span><strong>워크로드 특성별 배치</strong><p>고비용 GPU VM과 세 대의 CPU Worker Node를 분리해 AI 서빙과 일반 워크로드 간의 자원 경합 가능성을 낮췄습니다.</p></article>
-            <article><span>03</span><strong>단일 진입 경로</strong><p>Nginx Ingress Controller를 공통 진입점으로 두어 라우팅 구성을 일관되게 관리했습니다.</p></article>
-          </div>
-
-          <figure class="case-figure case-figure-wide">
-            <a href="./assets/projects/filma/architecture-kubernetes.png" target="_blank" aria-label="FILMA Kubernetes 클러스터 구성 크게 보기">
-              <img
-                src="./assets/projects/filma/architecture-kubernetes.png"
-                alt="GPU VM과 세 개의 CPU Worker Node로 나누어 서비스, 데이터베이스와 관측 도구를 배치한 Kubernetes 클러스터 구성"
-                loading="lazy"
-                width="1531"
-                height="759"
-              />
-            </a>
-            <figcaption><span>FIG 02</span>GPU 노드와 CPU Worker Node의 워크로드 배치</figcaption>
-          </figure>
-
-          <figure class="case-figure case-figure-wide">
+          <figure class="case-figure image-figure is-wide is-diagram">
             <a href="./assets/projects/filma/architecture-kubernetes-updated.png" target="_blank" aria-label="FILMA Kubernetes 요청 흐름과 워크로드 구성 크게 보기">
               <img
                 src="./assets/projects/filma/architecture-kubernetes-updated.png"
@@ -184,23 +188,48 @@
                 height="1864"
               />
             </a>
-            <figcaption><span>FIG 03</span>요청 흐름과 워크로드 구성 — front·back은 dev/prod 네임스페이스로 분리 운영했으며, 그림에서는 흐름 중심으로 하나로 표시했습니다.</figcaption>
+            <figcaption><span>FIG 02</span><div class="caption-text">요청이 지나는 길과 워크로드 구성. front와 back은 dev와 prod 네임스페이스로 나눠 운영했고, 그림에서는 하나로 표시했습니다. <em class="scroll-hint">그림은 옆으로 밀어 볼 수 있습니다.</em></div></figcaption>
           </figure>
+          <p class="section-note">
+            <strong>다른 그림</strong>
+            <a href="./assets/projects/filma/architecture-cloud.png" target="_blank">클라우드 네트워크 <span aria-hidden="true">↗</span></a> ·
+            <a href="./assets/projects/filma/architecture-kubernetes.png" target="_blank">노드별 배치 <span aria-hidden="true">↗</span></a> ·
+            <a href="./assets/projects/filma/ingress-routing-detail.png" target="_blank">Ingress 라우팅과 포트 <span aria-hidden="true">↗</span></a>
+          </p>
 
-          <div class="evidence-grid">
-            <figure class="case-figure">
-              <a href="./assets/projects/filma/ingress-routing-detail.png" target="_blank" aria-label="FILMA Nginx Ingress 라우팅 구성 크게 보기">
-                <img
-                  src="./assets/projects/filma/ingress-routing-detail.png"
-                  alt="Nginx Load Balancer에서 Nginx Ingress Controller를 거쳐 front-service와 Pod로 연결되는 라우팅 및 포트 구성"
-                  loading="lazy"
-                  width="1271"
-                  height="675"
-                />
-              </a>
-              <figcaption><span>구성 상세</span>Load Balancer → Nginx Ingress → front-service 라우팅과 포트 매핑</figcaption>
-            </figure>
-          </div>
+          <h3 class="sub-heading">구조를 정한 세 가지 결정</h3>
+          <ol class="choice-list">
+            <li>
+              <div>
+                <h3>서비스를 어디에 올릴 것인가?</h3>
+                <p class="choice">Docker Compose 대신 Kubernetes에 올렸습니다.</p>
+              </div>
+              <dl>
+                <div><dt>이유</dt><dd>배포하는 동안 서비스가 끊기지 않고, 장애가 나면 스스로 복구하고, 요청이 몰리면 Pod가 늘어나야 했습니다.</dd></div>
+                <div><dt>감수한 것</dt><dd>노드마다 시스템 Pod가 함께 떠야 합니다. 2코어 노드에서는 이들의 CPU 예약도 부담이 되어 <a href="#incident-scheduling">첫 번째 사례</a>로 이어졌습니다.</dd></div>
+              </dl>
+            </li>
+            <li>
+              <div>
+                <h3>클러스터를 어떻게 설치할 것인가?</h3>
+                <p class="choice">노드마다 접속하지 않고, 워크플로 하나로 설치합니다.</p>
+              </div>
+              <dl>
+                <div><dt>방법</dt><dd>GitHub Actions가 Bastion과 NAT를 준비하고 프라이빗 노드의 외부 통신을 확인한 뒤, Kubespray를 실행합니다.</dd></div>
+                <div><dt>결과</dt><dd>14분 10초 만에 노드 4대가 모두 준비됐습니다. <a href="./assets/projects/filma/cluster-workflow-run.png" target="_blank">실행 기록 <span aria-hidden="true">↗</span></a></dd></div>
+              </dl>
+            </li>
+            <li>
+              <div>
+                <h3>무거운 워크로드를 어디에 둘 것인가?</h3>
+                <p class="choice">모델과 데이터베이스는 GPU 노드에, 나머지는 CPU 노드에 둡니다.</p>
+              </div>
+              <dl>
+                <div><dt>이유</dt><dd>CPU 노드는 2코어에 8GB로 작고, GPU 노드는 16코어에 64GB, Tesla T4를 갖췄습니다. 서로 자원을 빼앗지 않게 나누고, PostgreSQL의 읽기 복제본만 CPU 노드에 뒀습니다.</dd></div>
+                <div><dt>감수한 것</dt><dd>GPU 노드가 컨트롤 플레인도 겸해, 이 노드가 멈추면 클러스터 전체가 영향을 받습니다. 드라이버를 작업할 때는 Drain으로 Pod를 비우고 진행했습니다.</dd></div>
+              </dl>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -208,64 +237,61 @@
         <div class="container">
           <div class="case-section-heading">
             <p class="section-index">03 / DELIVERY</p>
-            <h2 id="delivery-title">코드 변경이 GitOps 배포로 이어지는 흐름을 자동화했습니다.</h2>
+            <h2 id="delivery-title">배포 절차를 몰라도<br />배포할 수 있게 했습니다.</h2>
             <p>
-              GitHub Actions가 애플리케이션 이미지를 빌드·푸시하고 Helm Values의 이미지 태그를 갱신하면,
-              Argo CD가 변경 사항을 감지해 Kubernetes에 동기화하도록 구성했습니다.
+              GitHub Actions는 이미지를 만들고 Helm 저장소에 새 태그를 적는 데까지만 맡습니다. 클러스터를 바꾸는
+              일은 Argo CD가 Git을 보고 처리해, 배포 이력이 모두 Git에 남습니다.
             </p>
           </div>
 
-          <figure class="case-figure case-figure-wide">
-            <a href="./assets/projects/filma/pipeline-overview.png" target="_blank" aria-label="FILMA CI/CD 파이프라인 크게 보기">
-              <img
-                src="./assets/projects/filma/pipeline-overview.png"
-                alt="개발자 커밋부터 GitHub Actions 이미지 빌드, Helm 저장소 갱신, Argo CD 배포와 Discord 알림까지 이어지는 CI/CD 파이프라인"
-                loading="lazy"
-                width="2644"
-                height="927"
-              />
-            </a>
-            <figcaption><span>FIG 04</span>코드 변경 → 이미지 빌드 → Helm 갱신 → Argo CD 동기화 → 알림</figcaption>
+          <figure class="case-figure terminal">
+            <pre role="region" tabindex="0" aria-label="Helm 저장소에 자동으로 쌓인 이미지 태그 갱신 커밋"><span class="comment"># Helm 저장소, 2026년 6월 30일</span>
+<kbd>$ git log --author='GitHub Action' --date=format:%H:%M --format='%ad  %h  %s' -- environments/dev</kbd>
+17:57  7ef2930  update frontend image tag to 1.69
+17:23  098a1c5  update frontend image tag to 1.68
+17:16  6821c89  update backend image tag to <mark>711bd85</mark>
+15:44  8da6b82  update frontend image tag to 1.67
+15:31  0399180  update frontend image tag to 1.66
+15:15  c1e1e87  update backend image tag to <mark>61a0ee5</mark>
+<span class="comment"># … 이날 모두 10번</span></pre>
+            <figcaption><span>FIG 03</span>사람 대신 CI가 남긴 배포 기록입니다. 백엔드 태그는 애플리케이션의 커밋 SHA라서, 떠 있는 버전이 어느 코드인지 바로 찾을 수 있습니다.</figcaption>
           </figure>
 
-          <div class="evidence-grid evidence-grid-two">
-            <figure class="case-figure">
-              <a href="./assets/projects/filma/github-actions-run.png" target="_blank" aria-label="GitHub Actions 실행 단계 크게 보기">
+          <div class="evidence-pair">
+            <figure class="case-figure image-figure">
+              <a href="./assets/projects/filma/argocd-sync.png" target="_blank" aria-label="Argo CD 전체 화면 보기">
                 <img
-                  src="./assets/projects/filma/github-actions-run.png"
-                  alt="Docker Hub 로그인, 이미지 빌드와 푸시, Helm Values 갱신이 성공한 GitHub Actions 워크플로"
+                  src="./assets/projects/filma/argocd-sync-detail.png"
+                  alt="백엔드 애플리케이션이 Healthy, Synced 상태이고 마지막 동기화가 GitHub Action의 이미지 태그 커밋으로 표시된 Argo CD 화면"
                   loading="lazy"
-                  width="607"
-                  height="653"
+                  width="1272"
+                  height="726"
                 />
               </a>
-              <figcaption><span>EVIDENCE 01</span>GitHub Actions 워크플로 완료</figcaption>
+              <figcaption><div class="caption-text"><strong>클러스터는 항상 Git을 따릅니다</strong>누군가 직접 바꿔도 Argo CD가 Git의 상태로 되돌리고, Git에서 지운 리소스는 함께 정리합니다.</div></figcaption>
             </figure>
-            <figure class="case-figure">
-              <a href="./assets/projects/filma/argocd-sync.png" target="_blank" aria-label="Argo CD 애플리케이션 상태 크게 보기">
+            <figure class="case-figure image-figure">
+              <a href="./assets/projects/filma/discord-notification.png" target="_blank" aria-label="Discord 배포 알림 전체 화면 보기">
                 <img
-                  src="./assets/projects/filma/argocd-sync.png"
-                  alt="애플리케이션 상태가 Healthy 및 Synced로 표시된 Argo CD 리소스 화면"
+                  src="./assets/projects/filma/discord-notification-detail.png"
+                  alt="백엔드와 프론트엔드의 배포 성공과 Synced, Healthy 상태를 전하는 Discord 알림"
                   loading="lazy"
-                  width="1908"
-                  height="888"
+                  width="446"
+                  height="388"
                 />
               </a>
-              <figcaption><span>EVIDENCE 02</span>Argo CD Healthy · Synced 상태</figcaption>
-            </figure>
-            <figure class="case-figure evidence-wide">
-              <a href="./assets/projects/filma/discord-notification.png" target="_blank" aria-label="Discord 배포 알림 크게 보기">
-                <img
-                  src="./assets/projects/filma/discord-notification.png"
-                  alt="Argo CD 애플리케이션의 Synced 및 Healthy 상태를 전달한 Discord 배포 성공 알림"
-                  loading="lazy"
-                  width="1034"
-                  height="614"
-                />
-              </a>
-              <figcaption><span>EVIDENCE 03</span>Discord로 전달된 배포 상태 알림</figcaption>
+              <figcaption><div class="caption-text"><strong>결과는 팀 모두에게 알립니다</strong>누구나 자기 변경이 반영됐는지 알 수 있습니다.</div></figcaption>
             </figure>
           </div>
+          <p class="mechanism">
+            dev와 prod는 공통 values.yaml 위에 서로 다른 값만 덮어씁니다. 환경마다 설정이 따로 바뀌다가 어긋나는 일을
+            막기 위해서입니다.
+          </p>
+          <p class="section-note">
+            <strong>원본</strong>
+            <a href="./assets/projects/filma/pipeline-overview.png" target="_blank">파이프라인 전체 그림 <span aria-hidden="true">↗</span></a> ·
+            <a href="./assets/projects/filma/github-actions-run.png" target="_blank">빌드부터 태그 갱신까지 1분 16초 걸린 실행 기록 <span aria-hidden="true">↗</span></a>
+          </p>
         </div>
       </section>
 
@@ -273,91 +299,91 @@
         <div class="container">
           <div class="case-section-heading">
             <p class="section-index">04 / OBSERVABILITY</p>
-            <h2 id="observability-title">운영 판단에 필요한 신호를 한곳에 모았습니다.</h2>
+            <h2 id="observability-title">느리다는 사실에서<br />느린 이유까지 좁혔습니다.</h2>
             <p>
-              노드 자원과 GPU 상태, 부하 테스트 결과를 Grafana에서 확인하고, Loki와 OpenTelemetry를 연결해
-              로그와 요청 구간별 분산 추적 데이터를 분석할 수 있도록 구성했습니다.
+              신호마다 답할 수 있는 질문이 다릅니다. 메트릭과 로그, 트레이스를 모두 Grafana에 모아, 하나로 답이
+              나오지 않으면 다음 신호로 이어서 봤습니다.
             </p>
           </div>
 
-          <div class="observability-grid">
-            <figure class="case-figure">
-              <a href="./assets/projects/filma/grafana-node.png" target="_blank" aria-label="노드 Grafana 대시보드 크게 보기">
-                <img
-                  src="./assets/projects/filma/grafana-node.png"
-                  alt="Kubernetes 노드의 CPU 사용률, Load Average와 메모리 사용량을 표시한 Grafana 대시보드"
-                  loading="lazy"
-                  width="1916"
-                  height="902"
-                />
-              </a>
-              <figcaption><span>SIGNAL 01</span>노드 CPU · Load Average · 메모리</figcaption>
-            </figure>
-            <figure class="case-figure">
-              <a href="./assets/projects/filma/grafana-gpu.png" target="_blank" aria-label="GPU Grafana 대시보드 크게 보기">
-                <img
-                  src="./assets/projects/filma/grafana-gpu.png"
-                  alt="GPU 온도와 전력 사용량을 시계열 및 게이지로 표시한 Grafana NVIDIA GPU 대시보드"
-                  loading="lazy"
-                  width="1910"
-                  height="902"
-                />
-              </a>
-              <figcaption><span>SIGNAL 02</span>GPU 온도와 전력 사용량</figcaption>
-            </figure>
-            <figure class="case-figure observability-wide">
-              <a href="./assets/projects/filma/grafana-load-test.png" target="_blank" aria-label="부하 테스트 Grafana 대시보드 크게 보기">
-                <img
-                  src="./assets/projects/filma/grafana-load-test.png"
-                  alt="활성 Pod 수, 초당 요청 수, 성공률, P99 지연시간과 HPA 확장 추이를 표시한 부하 테스트 Grafana 대시보드"
-                  loading="lazy"
-                  width="1521"
-                  height="597"
-                />
-              </a>
-              <figcaption><span>SIGNAL 03</span>부하 테스트 중 서비스 지표와 HPA 확장 관찰</figcaption>
-            </figure>
-          </div>
+          <table class="plain-table is-stacked signal-table">
+            <thead>
+              <tr><th scope="col">신호</th><th scope="col">답하는 질문</th><th scope="col">모으는 길</th><th scope="col">활용</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">메트릭</th>
+                <td>자원이 부족한가?</td>
+                <td data-label="수집">Node·DCGM Exporter → Prometheus</td>
+                <td data-label="활용">CPU 예약량 조정, 모델별 GPU 메모리 비교</td>
+              </tr>
+              <tr>
+                <th scope="row">로그</th>
+                <td>어느 API가 느리거나 실패하는가?</td>
+                <td data-label="수집">FastAPI → Alloy → Loki</td>
+                <td data-label="활용">API별 응답 시간, 에러가 5분간 이어지면 Discord 알림</td>
+              </tr>
+              <tr>
+                <th scope="row">트레이스</th>
+                <td>요청 안의 어느 구간이 느린가?</td>
+                <td data-label="수집">OpenTelemetry → Alloy → Tempo</td>
+                <td data-label="활용">로그인 병목 확인</td>
+              </tr>
+            </tbody>
+          </table>
 
-          <article class="trace-insight">
-            <div class="trace-insight-copy">
-              <span>분산 추적 / 로그인</span>
-              <h3>느린 로그인 요청의 병목 구간을 Span 단위로 좁혔습니다.</h3>
-              <p>
-                부하 테스트 준비 과정에서 로컬 로그인 응답이 오래 걸리는 원인이 인프라 자원인지 애플리케이션 내부
-                처리인지 확인하기 위해 Grafana Explore에 OpenTelemetry Trace 데이터를 연결했습니다. 전체
-                <code>POST /users/login/local</code> 요청 1.44초 중 <code>auth.login.verify_password</code>가
-                1.37초를 차지해, 데이터베이스 조회보다 비밀번호 해싱 검증 구간이 주요 병목임을 확인했습니다.
-              </p>
-              <p>
-                로그인 처리 시간이 다른 API의 부하 테스트 결과에 섞이지 않도록 인증 단계와 인증 이후 API 시나리오를
-                분리했습니다. 후속 테스트에서는 사전에 발급한 토큰을 사용해 핵심 API와 HPA 동작을 별도로 관찰했습니다.
-              </p>
-              <dl>
-                <div><dt>전체 요청</dt><dd>1.44s</dd></div>
-                <div><dt>비밀번호 검증</dt><dd>1.37s</dd></div>
-                <div><dt>사용자 조회</dt><dd>11.67ms</dd></div>
+          <h3 class="sub-heading">로그인은 왜 느렸을까?</h3>
+          <div class="panel-pair">
+            <article class="panel">
+              <span>1 / 로그</span>
+              <h3>로그인과 회원가입만 느렸습니다</h3>
+              <dl class="bar-list">
+                <div style="--value: 100%"><dt>회원가입 <code>/users/register/local</code></dt><dd>875ms</dd></div>
+                <div style="--value: 73.1%"><dt>로그인 <code>/users/login/local</code></dt><dd>640ms</dd></div>
+                <div class="is-muted" style="--value: 3.3%"><dt>세 번째로 느린 API</dt><dd>29ms</dd></div>
               </dl>
-              <p class="trace-note">
-                후속 실행은 사용자 수와 실행 시간 등 조건이 달라 직접적인 성능 개선 비교에는 사용하지 않았습니다.
-                이 사례는 분산 추적으로 병목 계층을 식별하고, 측정 목적에 맞게 테스트 시나리오를 분리한 과정입니다.
-              </p>
-            </div>
+              <div class="panel-result"><p>API별 평균 응답 시간입니다. 나머지는 모두 30ms 안에 끝났지만, 로그만으로는 요청 안의 어느 구간이 느린지 알 수 없었습니다.</p></div>
+            </article>
 
-            <figure class="case-figure">
-              <a href="./assets/projects/filma/login-trace.png" target="_blank" aria-label="로컬 로그인 OpenTelemetry Trace 크게 보기">
-                <img
-                  src="./assets/projects/filma/login-trace.png"
-                  alt="로그인 요청 1.44초 중 비밀번호 검증 Span이 1.37초를 차지하는 Grafana Explore Trace 화면"
-                  loading="lazy"
-                  width="1363"
-                  height="531"
-                />
-              </a>
-              <figcaption><span>SIGNAL 04</span>비밀번호 검증 구간에서 주요 병목 확인</figcaption>
-            </figure>
-          </article>
+            <article class="panel is-current">
+              <span>2 / 트레이스</span>
+              <h3>그중 95%가 비밀번호 검증이었습니다</h3>
+              <dl class="bar-list">
+                <div class="is-muted" style="--value: 100%"><dt>로그인 전체</dt><dd>1.44s</dd></div>
+                <div style="--value: 95.1%"><dt>비밀번호 검증 <code>verify_password</code></dt><dd>1.37s</dd></div>
+                <div class="is-muted" style="--value: 0.8%"><dt>사용자 조회 <code>find_user</code></dt><dd>0.01s</dd></div>
+              </dl>
+              <div class="panel-result"><p>데이터베이스가 아니라 비밀번호 해시 연산이 병목이었습니다. 이 결과를 백엔드 팀원에게 공유했습니다.</p></div>
+            </article>
+          </div>
+          <p class="mechanism">
+            부하 테스트에서는 로그인을 따로 떼어 내고 미리 발급한 토큰을 사용했습니다. 다른 API와 자동 확장의 동작이
+            로그인 시간에 가려지지 않게 하기 위해서입니다.
+          </p>
+          <p class="section-note">
+            <strong>원본</strong>
+            <a href="./assets/projects/filma/grafana-api-latency.png" target="_blank">API별 응답 시간 <span aria-hidden="true">↗</span></a> ·
+            <a href="./assets/projects/filma/login-trace.png" target="_blank">로그인 트레이스 <span aria-hidden="true">↗</span></a>
+          </p>
 
+          <h3 class="sub-heading">부하가 오르면 Pod도 따라 늘어나는가?</h3>
+          <figure class="case-figure image-figure is-wide">
+            <a href="./assets/projects/filma/grafana-load-test.png" target="_blank" aria-label="부하 테스트 Grafana 대시보드 크게 보기">
+              <img
+                src="./assets/projects/filma/grafana-load-test.png"
+                alt="활성 Pod 수, 초당 요청 수, 성공률, P99 지연시간과 HPA 확장 추이를 표시한 부하 테스트 Grafana 대시보드"
+                loading="lazy"
+                width="1521"
+                height="597"
+              />
+            </a>
+            <figcaption><span>FIG 04</span><div class="caption-text">Pod의 CPU 사용률이 기준인 70%를 넘자, 30초 사이에 Pod가 5개에서 10개로 늘었습니다. 제목의 ‘최소 3개’는 5개로 올리기 전의 문구입니다. <em class="scroll-hint">그림은 옆으로 밀어 볼 수 있습니다.</em></div></figcaption>
+          </figure>
+          <p class="section-note">
+            <strong>다른 대시보드</strong>
+            <a href="./assets/projects/filma/grafana-node.png" target="_blank">노드 자원 <span aria-hidden="true">↗</span></a> ·
+            <a href="./assets/projects/filma/grafana-gpu.png" target="_blank">GPU 온도와 전력 <span aria-hidden="true">↗</span></a>
+          </p>
         </div>
       </section>
 
@@ -365,85 +391,158 @@
         <div class="container">
           <div class="case-section-heading">
             <p class="section-index">05 / TROUBLESHOOTING</p>
-            <h2 id="troubleshooting-title">증상보다 시스템의 동작 경로를 따라 원인을 찾았습니다.</h2>
-            <p>명령 결과와 메트릭을 함께 비교하고, 문제가 발생한 계층을 좁힌 뒤 변경 전후 상태를 검증했습니다.</p>
+            <h2 id="troubleshooting-title">증상이 보인 곳보다<br />한 계층 아래에서 찾았습니다.</h2>
+            <p>에러가 나타난 곳과 원인이 있는 곳이 달랐던 네&nbsp;가지 사례입니다.</p>
           </div>
 
-          <article class="incident-card">
+          <article class="incident-card" id="incident-scheduling">
             <header class="incident-header">
-              <div><span>INCIDENT 01 / GPU</span><h3>Pod에서 GPU 리소스를 인식하지 못함</h3></div>
-              <strong>런타임 경로</strong>
+              <div><span>INCIDENT 01 / SCHEDULING</span><h3>CPU가 남는데도 Redis Pod가 뜨지 않음</h3></div>
+              <strong>worker3 예약 99% → 53%</strong>
             </header>
             <div class="incident-flow">
-              <div><span>현상</span><p>호스트에서는 Tesla T4가 보였지만 Kubernetes Node에 <code>nvidia.com/gpu</code>가 등록되지 않았습니다.</p></div>
-              <div><span>진단</span><p>Driver → Container Toolkit → containerd Runtime → Device Plugin → Node Resource 순으로 점검했습니다.</p></div>
-              <div><span>해결</span><p>NVIDIA Container Toolkit과 Runtime을 구성하고 Device Plugin, Node Label과 RuntimeClass를 적용했습니다.</p></div>
-              <div><span>검증</span><p>Node의 Capacity와 Allocatable에 GPU 리소스가 등록된 것을 확인했습니다.</p></div>
+              <div><span>현상</span><p>Redis Pod가 한 시간 가까이 Pending이었습니다. 이벤트에는 CPU 노드 세 대가 모두 <code>Insufficient&nbsp;cpu</code>로 나왔습니다.</p></div>
+              <div><span>원인</span><p>스케줄러는 실제 사용량이 아니라 Pod가 예약한 양(requests)을 봅니다. 노드의 예약은 97~99%까지 찼지만 실제로는 20~29%만 쓰고 있었습니다.</p></div>
+              <div><span>해결</span><p>Grafana에서 확인한 평균 사용량을 근거로, Helm 기본값으로 높게 잡혀 있던 예약을 낮췄습니다.</p></div>
+              <div><span>검증</span><p>먼저 조정한 worker3의 예약이 99%에서 53%로 내려갔고, Redis는 1/1 Running이 됐습니다.</p></div>
             </div>
-            <div class="evidence-grid evidence-grid-five">
-              <figure class="case-figure"><a href="./assets/projects/filma/gpu-host.png" target="_blank" aria-label="호스트 GPU 인식 결과 크게 보기"><img src="./assets/projects/filma/gpu-host.png" alt="호스트에서 Tesla T4 GPU와 CUDA 버전을 확인한 nvidia-smi 결과" loading="lazy" width="1114" height="477" /></a><figcaption><span>01</span>Driver와 호스트 GPU 확인</figcaption></figure>
-              <figure class="case-figure"><a href="./assets/projects/filma/nvidia-runtime-detected.png" target="_blank" aria-label="NVIDIA Container Runtime 설치 확인 결과 크게 보기"><img src="./assets/projects/filma/nvidia-runtime-detected.png" alt="which 명령으로 NVIDIA Container Runtime 실행 파일이 설치된 경로를 확인한 터미널 결과" loading="lazy" width="733" height="92" /></a><figcaption><span>02</span>Container Runtime 설치 확인</figcaption></figure>
-              <figure class="case-figure"><a href="./assets/projects/filma/nvidia-containerd-configured.png" target="_blank" aria-label="NVIDIA containerd Runtime 자동 설정 결과 크게 보기"><img src="./assets/projects/filma/nvidia-containerd-configured.png" alt="nvidia-ctk 명령으로 containerd Runtime 설정을 생성하고 99-nvidia.toml 파일에 기록한 터미널 결과" loading="lazy" width="994" height="120" /></a><figcaption><span>03</span>containerd Runtime 구성</figcaption></figure>
-              <figure class="case-figure"><a href="./assets/projects/filma/gpu-device-plugin.png" target="_blank" aria-label="NVIDIA Device Plugin 설치 결과 크게 보기"><img src="./assets/projects/filma/gpu-device-plugin.png" alt="Helm으로 NVIDIA Device Plugin을 kube-system 네임스페이스에 설치한 결과" loading="lazy" width="1093" height="255" /></a><figcaption><span>04</span>Device Plugin 배포</figcaption></figure>
-              <figure class="case-figure"><a href="./assets/projects/filma/gpu-node-resource.png" target="_blank" aria-label="Kubernetes GPU 리소스 등록 결과 크게 보기"><img src="./assets/projects/filma/gpu-node-resource.png" alt="Kubernetes Node의 GPU Capacity 및 Allocatable 값이 1로 등록된 결과" loading="lazy" width="1170" height="549" /></a><figcaption><span>05</span>Node Resource 등록</figcaption></figure>
+            <div class="incident-evidence">
+              <table class="plain-table meter-table">
+                <caption class="sr-only">조정하기 전 CPU 노드별 예약량과 실제 사용률</caption>
+                <thead>
+                  <tr><th scope="col">조정 전</th><th scope="col">예약된 CPU</th><th scope="col">실제 사용률 <small>(1시간 평균)</small></th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">worker1</th><td><span class="meter is-muted">98%<i style="--value: 98%"></i></span></td><td><span class="meter">25%<i style="--value: 25%"></i></span></td></tr>
+                  <tr><th scope="row">worker2</th><td><span class="meter is-muted">97%<i style="--value: 97%"></i></span></td><td><span class="meter">29%<i style="--value: 29%"></i></span></td></tr>
+                  <tr><th scope="row">worker3</th><td><span class="meter is-muted">99%<i style="--value: 99%"></i></span></td><td><span class="meter">20%<i style="--value: 20%"></i></span></td></tr>
+                </tbody>
+              </table>
+              <p class="section-note">시스템 Pod도 마찬가지였습니다. coredns, calico-node, nodelocaldns는 합쳐서 0.35코어를 예약하고 0.036코어만 쓰고 있었습니다.</p>
+            </div>
+            <p class="evidence-links">
+              원본
+              <a href="./assets/projects/filma/redis-pending.png" target="_blank">Pending <span aria-hidden="true">↗</span></a>
+              <a href="./assets/projects/filma/redis-events.png" target="_blank">스케줄러 이벤트 <span aria-hidden="true">↗</span></a>
+              <a href="./assets/projects/filma/redis-cpu-request.png" target="_blank">worker1 예약량 <span aria-hidden="true">↗</span></a>
+              <a href="./assets/projects/filma/redis-cpu-usage.png" target="_blank">worker1 사용률 <span aria-hidden="true">↗</span></a>
+              <a href="./assets/projects/filma/redis-running.png" target="_blank">Running <span aria-hidden="true">↗</span></a>
+            </p>
+          </article>
+
+          <article class="incident-card">
+            <header class="incident-header">
+              <div><span>INCIDENT 02 / GPU</span><h3>노드에는 있는 GPU가 Pod에서는 보이지 않음</h3></div>
+              <strong>다섯 계층을 차례로 확인</strong>
+            </header>
+            <div class="incident-flow">
+              <div><span>현상</span><p>노드에서 <code>nvidia-smi</code>는 정상인데 Kubernetes에는 GPU가 등록되지 않았고, GPU 메트릭을 모으는 <code>dcgm-exporter</code>도 재시작을 반복했습니다.</p></div>
+              <div><span>원인</span><p>containerd에 nvidia 런타임이 없었습니다. 드라이버까지는 GPU를 알아도, 컨테이너로 넘겨줄 길이 끊겨 있었습니다.</p></div>
+              <div><span>해결</span><p>런타임을 등록하고 Device Plugin을 설치했습니다. 그래도 Pod가 0개여서 Node Affinity를 확인하고, 노드 레이블과 RuntimeClass를 추가했습니다.</p></div>
+              <div><span>검증</span><p>노드에 <code>nvidia.com/gpu:&nbsp;1</code>이 등록됐고, 따로 고치지 않은 <code>dcgm-exporter</code>도 함께 정상으로 돌아왔습니다.</p></div>
+            </div>
+            <div class="incident-evidence">
+              <table class="plain-table is-stacked layer-table">
+                <caption class="sr-only">GPU가 Pod까지 전달되는 다섯 계층의 수정 전후</caption>
+                <thead>
+                  <tr><th scope="col">아래 계층부터</th><th scope="col">확인한 것</th><th scope="col">처음</th><th scope="col">수정 후</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">1. 드라이버</th><td><code>nvidia-smi</code></td><td data-label="처음">Tesla T4 인식</td><td data-label="수정 후">그대로</td></tr>
+                  <tr><th scope="row">2. Container Toolkit</th><td><code>which nvidia-container-runtime</code></td><td data-label="처음">없음</td><td class="is-after" data-label="수정 후">설치됨</td></tr>
+                  <tr><th scope="row">3. containerd</th><td>nvidia 런타임 설정</td><td data-label="처음">없음</td><td class="is-after" data-label="수정 후">추가됨</td></tr>
+                  <tr><th scope="row">4. Device Plugin</th><td>실행 중인 Pod 수</td><td data-label="처음">0</td><td class="is-after" data-label="수정 후">1</td></tr>
+                  <tr><th scope="row">5. 노드 자원</th><td><code>nvidia.com/gpu</code></td><td data-label="처음">없음</td><td class="is-after" data-label="수정 후">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="evidence-links">
+              원본
+              <a href="./assets/projects/filma/gpu-host.png" target="_blank">nvidia-smi <span aria-hidden="true">↗</span></a>
+              <a href="./assets/projects/filma/nvidia-runtime-detected.png" target="_blank">런타임 설치 <span aria-hidden="true">↗</span></a>
+              <a href="./assets/projects/filma/nvidia-containerd-configured.png" target="_blank">containerd 설정 <span aria-hidden="true">↗</span></a>
+              <a href="./assets/projects/filma/gpu-device-plugin.png" target="_blank">Device Plugin <span aria-hidden="true">↗</span></a>
+              <a href="./assets/projects/filma/gpu-node-resource.png" target="_blank">노드 자원 <span aria-hidden="true">↗</span></a>
+            </p>
+          </article>
+
+          <article class="incident-card">
+            <header class="incident-header">
+              <div><span>INCIDENT 03 / MODEL SERVING</span><h3>모델을 줄여도 vLLM이 계속 재시작됨</h3></div>
+              <strong>필요 96KB · 한계 64KB</strong>
+            </header>
+            <div class="incident-flow">
+              <div><span>현상</span><p>Tesla T4에 Gemma 4를 올리자 Pod가 CrashLoopBackOff를 반복했습니다. 실행 인자를 바꾸고 양자화 모델로 줄여도 같았습니다.</p></div>
+              <div><span>원인</span><p>로그를 처음부터 따라가니 GPU 메모리 용량이 문제가 아니었습니다. 이 모델의 연산은 블록당 공유 메모리 96KB가 필요한데 T4는 64KB까지만 지원합니다.</p></div>
+              <div><span>해결</span><p>설정으로 넘을 수 없는 하드웨어 한계라고 판단해, 팀과 함께 Qwen 계열 모델로 바꿨습니다.</p></div>
+              <div><span>검증</span><p>바꾼 모델이 T4에서 정상으로 떠, 영화 추천 API가 클러스터 안에서 이 모델을 호출했습니다.</p></div>
+            </div>
+            <div class="terminal is-log">
+              <pre role="region" tabindex="0" aria-label="vLLM이 멈추기까지의 로그 세 줄"><span class="comment"># 1. 모델 구조 때문에 Triton 커널이 강제되고</span>
+Gemma4 model has heterogeneous head dimensions (head_dim=256, global_head_dim=512). Forcing TRITON_ATTN backend …
+
+<span class="comment"># 2. 그 커널이 T4의 공유 메모리 한계를 넘어</span>
+triton.runtime.errors.OutOfResources: out of resource: shared memory, <mark>Required: 98304, Hardware limit: 65536</mark>
+
+<span class="comment"># 3. 엔진이 멈추면서 요청이 500으로 끝남</span>
+vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue.</pre>
             </div>
           </article>
 
           <article class="incident-card">
             <header class="incident-header">
-              <div><span>INCIDENT 02 / SCHEDULING</span><h3>사용률은 낮지만 Redis Pod가 Pending</h3></div>
-              <strong>Request ≠ 실제 사용량</strong>
+              <div><span>INCIDENT 04 / HELM</span><h3>설정을 넣고 배포해도 반영되지 않음</h3></div>
+              <strong>값이 아니라 결과를 확인</strong>
             </header>
             <div class="incident-flow">
-              <div><span>현상</span><p>Redis Pod가 Pending 상태였고 Scheduler 이벤트에는 <code>Insufficient cpu</code>가 기록되었습니다.</p></div>
-              <div><span>진단</span><p>CPU Request가 98% 예약된 반면 실제 노드 CPU 사용률은 10~25%에 머무는 것을 확인했습니다.</p></div>
-              <div><span>해결</span><p>실제 사용량을 근거로 Helm Values의 CPU Request를 조정했습니다.</p></div>
-              <div><span>검증</span><p>변경 후 Redis Pod가 1/1 Running 상태로 스케줄링되는 것을 확인했습니다.</p></div>
+              <div><span>현상</span><p>Loki는 직접 만든 로컬 볼륨을 지정한 뒤에도 Pending이었습니다. Alloy는 포트를 추가했는데도 트레이스를 받지 못했습니다.</p></div>
+              <div><span>원인</span><p>두 차트 모두 제가 쓴 키를 읽지 않았습니다. 모르는 키는 에러 없이 무시되어 배포는 성공으로 표시됐습니다.</p></div>
+              <div><span>해결</span><p>클러스터에 실제로 만들어진 리소스를 읽어 빠진 항목을 찾고, 차트의 기본 values에서 맞는 키를 확인했습니다.</p></div>
+              <div><span>검증</span><p>Loki는 2/2 Running이 됐고, Alloy에는 4317과 4318 포트가 열려 트레이스가 쌓이기 시작했습니다.</p></div>
             </div>
-            <div class="evidence-grid evidence-grid-four">
-              <figure class="case-figure"><a href="./assets/projects/filma/redis-pending.png" target="_blank" aria-label="Redis Pending 상태 크게 보기"><img src="./assets/projects/filma/redis-pending.png" alt="Redis Pod가 0/1 Pending 상태인 kubectl 결과" loading="lazy" width="621" height="74" /></a><figcaption><span>01</span>Pending</figcaption></figure>
-              <figure class="case-figure"><a href="./assets/projects/filma/redis-events.png" target="_blank" aria-label="Redis 스케줄링 이벤트 크게 보기"><img src="./assets/projects/filma/redis-events.png" alt="세 개 노드의 CPU 부족으로 Redis Pod 스케줄링이 실패한 이벤트" loading="lazy" width="1898" height="115" /></a><figcaption><span>02</span>Insufficient CPU event</figcaption></figure>
-              <figure class="case-figure"><a href="./assets/projects/filma/redis-cpu-request.png" target="_blank" aria-label="노드 CPU Request 크게 보기"><img src="./assets/projects/filma/redis-cpu-request.png" alt="노드 CPU Request가 98퍼센트 예약된 Allocated resources 결과" loading="lazy" width="772" height="140" /></a><figcaption><span>03</span>98% CPU requested</figcaption></figure>
-              <figure class="case-figure"><a href="./assets/projects/filma/redis-cpu-usage.png" target="_blank" aria-label="노드 실제 CPU 사용량 크게 보기"><img src="./assets/projects/filma/redis-cpu-usage.png" alt="동일 노드의 실제 CPU 사용률이 약 10에서 25퍼센트인 Grafana 그래프" loading="lazy" width="893" height="335" /></a><figcaption><span>04</span>Actual usage remained low</figcaption></figure>
+            <div class="incident-evidence">
+              <table class="plain-table is-stacked key-table">
+                <caption class="sr-only">차트가 읽지 않은 키와 실제로 읽는 키</caption>
+                <thead>
+                  <tr><th scope="col">차트</th><th scope="col">무시된 키</th><th scope="col">차트가 읽는 키</th><th scope="col">알아낸 곳</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Loki</th><td data-label="무시됨"><code>persistence.storageClassName</code></td><td class="is-after" data-label="맞는 키"><code>persistence.storageClass</code></td><td data-label="알아낸 곳">StatefulSet의 볼륨 템플릿</td></tr>
+                  <tr><th scope="row">Alloy</th><td data-label="무시됨"><code>service.ports</code></td><td class="is-after" data-label="맞는 키"><code>alloy.extraPorts</code></td><td data-label="알아낸 곳">Service의 포트 목록</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="verification-row"><span aria-hidden="true">✓</span><img src="./assets/projects/filma/redis-running.png" alt="조정 후 Redis Pod가 1/1 Running 상태인 결과" loading="lazy" width="788" height="70" /><p>Resource Request 조정 후 정상 스케줄링</p></div>
-          </article>
-
-          <article class="incident-card">
-            <header class="incident-header">
-              <div><span>INCIDENT 03 / STORAGE</span><h3>Loki PVC가 바인딩되지 않아 Pending</h3></div>
-              <strong>스토리지 프로비저닝</strong>
-            </header>
-            <div class="incident-flow">
-              <div><span>현상</span><p>Loki Pod가 Pending 상태였고 <code>unbound immediate PersistentVolumeClaims</code> 이벤트가 발생했습니다.</p></div>
-              <div><span>진단</span><p>클라우드 환경에 동적 프로비저닝을 지원하는 CSI Provisioner와 StorageClass가 없어 PVC가 바인딩되지 않는 것을 확인했습니다.</p></div>
-              <div><span>해결</span><p>Local Volume용 StorageClass와 PersistentVolume을 수동 구성하고 Helm Values에 해당 StorageClass를 지정했습니다.</p></div>
-              <div><span>검증</span><p>PVC가 Bound 상태로 전환된 뒤 Loki와 관련 캐시 Pod가 Running 상태가 된 것을 확인했습니다.</p></div>
-            </div>
-            <div class="evidence-grid evidence-grid-three">
-              <figure class="case-figure"><a href="./assets/projects/filma/loki-pending.png" target="_blank" aria-label="Loki Pending 상태 크게 보기"><img src="./assets/projects/filma/loki-pending.png" alt="Loki와 캐시 Pod 일부가 Pending 상태인 kubectl 결과" loading="lazy" width="714" height="191" /></a><figcaption><span>01</span>Pending</figcaption></figure>
-              <figure class="case-figure"><a href="./assets/projects/filma/loki-event.png" target="_blank" aria-label="Loki PVC 이벤트 크게 보기"><img src="./assets/projects/filma/loki-event.png" alt="바인딩되지 않은 PersistentVolumeClaim으로 스케줄링이 실패한 이벤트" loading="lazy" width="1881" height="108" /></a><figcaption><span>02</span>Unbound PVC event</figcaption></figure>
-              <figure class="case-figure"><a href="./assets/projects/filma/loki-storage.png" target="_blank" aria-label="Loki StorageClass와 PersistentVolume 결과 크게 보기"><img src="./assets/projects/filma/loki-storage.png" alt="직접 생성한 loki-storage StorageClass와 loki-local-pv PersistentVolume 결과" loading="lazy" width="1581" height="142" /></a><figcaption><span>03</span>StorageClass &amp; PV created</figcaption></figure>
-            </div>
-            <div class="verification-row"><span aria-hidden="true">✓</span><img src="./assets/projects/filma/loki-running.png" alt="스토리지 구성 후 Loki 관련 Pod가 Running 상태인 결과" loading="lazy" width="546" height="153" /><p>영구 스토리지 구성 후 Loki 정상 배포</p></div>
+            <p class="evidence-links">
+              원본
+              <a href="./assets/projects/filma/loki-pending.png" target="_blank">Loki Pending <span aria-hidden="true">↗</span></a>
+              <a href="./assets/projects/filma/loki-event.png" target="_blank">볼륨 이벤트 <span aria-hidden="true">↗</span></a>
+              <a href="./assets/projects/filma/loki-storage.png" target="_blank">StorageClass와 볼륨 <span aria-hidden="true">↗</span></a>
+              <a href="./assets/projects/filma/loki-running.png" target="_blank">Loki Running <span aria-hidden="true">↗</span></a>
+            </p>
           </article>
         </div>
       </section>
 
       <section class="case-section section" id="result" aria-labelledby="result-title">
-        <div class="container case-result">
-          <div>
-            <p class="section-index">06 / RESULT &amp; LEARNING</p>
-            <h2 id="result-title">배포에 그치지 않고,<br />운영 신호로 원인을 확인하는 과정을 익혔습니다.</h2>
-          </div>
-          <div>
-            <p class="lead">Kubernetes 인프라와 GitOps 배포 파이프라인, 메트릭·로그·분산 추적 환경을 연결하며 변경 사항을 배포하고 운영 상태를 확인하는 흐름을 경험했습니다.</p>
-            <p>장애가 발생했을 때 이벤트와 메트릭, 로그를 함께 확인하고 런타임·스케줄러·스토리지 계층을 순서대로 좁혀 원인을 찾는 방식을 익혔습니다.</p>
-            <div class="case-actions">
-              <a class="button button-primary" href="https://github.com/kakao4-KAKAMU/kakamu_helm" target="_blank" rel="noopener noreferrer">Helm Chart 보기 <span aria-hidden="true">↗</span></a>
-              <a class="button button-secondary" href="./index.html#projects">포트폴리오로 돌아가기 <span aria-hidden="true">←</span></a>
+        <div class="container">
+          <div class="case-result">
+            <div>
+              <p class="section-index">06 / RESULT &amp; LEARNING</p>
+              <h2 id="result-title">설정을 바꾸기 전에<br />로그부터 따라갑니다.</h2>
+            </div>
+            <div>
+              <p class="lead">GPU가 보이지 않을 때도, 모델이 죽을 때도 답은 이미 로그와 이벤트에 있었습니다. 지금은 설정을 바꿔 보기 전에 어느 계층에서 끊겼는지부터 확인합니다.</p>
+              <p>프로젝트가 끝난 뒤에는 컨테이너가 실제로 어떻게 만들어지고 실행되는지 이해하려고, 컨테이너 런타임 Gocker를 직접 만들고 있습니다.</p>
+              <div class="case-actions">
+                <a class="button button-primary" href="./gocker.html">Gocker 이어서 보기 <span aria-hidden="true">→</span></a>
+                <a class="button button-secondary" href="./index.html#projects">포트폴리오로 돌아가기 <span aria-hidden="true">←</span></a>
+              </div>
             </div>
           </div>
+          <p class="section-note result-note">
+            <strong>남은 한계</strong> 컨트롤 플레인이 한 대뿐이라 이 노드가 멈추면 클러스터를 제어할 수 없고, 노드의 로컬 디스크에 둔
+            데이터는 다른 노드로 옮겨지지 않습니다.
+          </p>
         </div>
       </section>
     </main>
