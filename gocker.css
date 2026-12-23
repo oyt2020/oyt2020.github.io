@@ -1,0 +1,625 @@
+/* ==========================================================================
+   Gocker: 상세 페이지(gocker.html)와 목록 카드(index.html)
+   색, 글꼴, 간격은 style.css의 변수를 그대로 쓴다.
+   ========================================================================== */
+
+.project + .project {
+  margin-top: clamp(72px, 8vw, 104px);
+}
+
+/* 터미널의 긴 줄이 격자 칸을 밀어내 좁은 화면에서 페이지가 가로로 넘치지 않게 한다 */
+.section-layout > .section-body {
+  min-width: 0;
+}
+
+/* Terminal: 실제 실행 결과 -------------------------------------------------- */
+
+.terminal pre {
+  margin: 0;
+  padding: clamp(20px, 3vw, 34px);
+  overflow-x: auto;
+  color: #cfccc4;
+  background: #1a1a1a;
+  /* --font-mono는 웹폰트가 없으면 가변폭인 Noto Sans KR로 넘어가 표의 열이 어긋난다. 여기서는 고정폭을 먼저 둔다. */
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, "Liberation Mono", "Noto Sans KR", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+.terminal pre:focus-visible {
+  outline-color: #9fd3c0;
+  outline-offset: -4px;
+}
+
+.terminal kbd {
+  color: #ffffff;
+  font: inherit;
+}
+
+.terminal .comment {
+  color: #a19d93;
+}
+
+/* 좌우 여백만큼 당겨서 표의 열이 밀리지 않게 한다 */
+.terminal mark {
+  margin-inline: -5px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  color: #1a1a1a;
+  background: #9fd3c0;
+}
+
+.terminal figcaption {
+  align-items: baseline;
+  padding: 16px 20px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.project-figure.terminal figcaption {
+  color: var(--color-muted);
+}
+
+/* Inline code --------------------------------------------------------------- */
+
+.gocker-page p code,
+.gocker-page dd code,
+.gocker-page th code,
+.gocker-page td code {
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+  color: var(--color-text);
+  background: var(--color-bg-deep);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+/* 01 Overview: 구현 범위 ---------------------------------------------------- */
+
+.layer-map {
+  margin-bottom: clamp(38px, 5vw, 64px);
+}
+
+.layer-map table {
+  width: 100%;
+  padding: clamp(12px, 2vw, 24px) clamp(8px, 2vw, 24px);
+  border-spacing: 10px 6px;
+  table-layout: fixed;
+}
+
+.layer-map th {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.layer-map thead th {
+  padding: 6px 2px;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+.layer-map thead th:first-child {
+  width: 30%;
+}
+
+.layer-map td {
+  height: 66px;
+  padding: 10px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.layer-map td small {
+  display: block;
+  color: var(--color-faint);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+}
+
+.layer-map td.is-built {
+  border-color: var(--color-accent);
+  color: #ffffff;
+  background: var(--color-accent);
+}
+
+.layer-map td.is-built small {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.gocker-page .case-summary-grid p {
+  font-size: 0.9375rem;
+}
+
+/* 02 Problem: 누가 부모로 남는가 -------------------------------------------- */
+
+.handoff {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.handoff-panel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.handoff-panel.is-current {
+  border-color: var(--color-accent);
+}
+
+.handoff-panel > span {
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.handoff-panel.is-current > span {
+  color: var(--color-accent);
+}
+
+.handoff-panel h3 {
+  margin: 8px 0 28px;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.handoff-steps {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.handoff-steps li {
+  position: relative;
+  padding: 0 0 26px 32px;
+}
+
+.handoff-steps li::before {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  content: "";
+}
+
+.handoff-steps li:not(:last-child)::after {
+  position: absolute;
+  top: 24px;
+  bottom: -3px;
+  left: 6px;
+  width: 1px;
+  background: var(--color-border-strong);
+  content: "";
+}
+
+.handoff-steps li.is-alive::before {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.handoff-steps strong {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.handoff-steps em {
+  color: var(--color-faint);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.handoff-steps .is-alive em {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.handoff-steps p {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.handoff-result {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 20px;
+  align-items: center;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-border);
+}
+
+.handoff-result b {
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.handoff-panel.is-current .handoff-result b {
+  color: var(--color-accent);
+}
+
+.handoff-result p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.mechanism {
+  max-width: 860px;
+  margin: 28px 0 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--color-accent);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.sub-heading {
+  margin: clamp(52px, 6vw, 80px) 0 20px;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+/* Tables -------------------------------------------------------------------- */
+
+.plain-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--color-border-strong);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.plain-table th,
+.plain-table td {
+  padding: 15px 16px 15px 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.plain-table thead th {
+  color: var(--color-faint);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.plain-table tbody th {
+  font-weight: 500;
+}
+
+.plain-table td {
+  color: var(--color-muted);
+}
+
+.plain-table td.is-after {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.plain-table .numeric {
+  text-align: right;
+}
+
+.plain-table td.numeric {
+  font-family: var(--font-mono);
+}
+
+.plain-table tr > :last-child {
+  padding-right: 0;
+}
+
+.section-note {
+  margin: 22px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.section-note strong {
+  margin-right: 6px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.section-note a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.section-note a:hover {
+  color: var(--color-accent);
+}
+
+/* 03 Decisions -------------------------------------------------------------- */
+
+.choice-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.choice-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px clamp(32px, 6vw, 88px);
+  padding: clamp(32px, 4vw, 48px) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.choice-list h3 {
+  margin: 0 0 12px;
+  color: var(--color-accent);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.choice-list .choice {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.1vw, 1.625rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.choice-list dl {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+}
+
+.choice-list dl div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 4px 16px;
+}
+
+.choice-list dt {
+  color: var(--color-faint);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.choice-list dd {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+/* 04 Troubleshooting -------------------------------------------------------- */
+
+.gocker-page .incident-flow p {
+  font-size: 0.9375rem;
+}
+
+.incident-evidence {
+  padding: clamp(24px, 3vw, 38px);
+}
+
+.trial {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+}
+
+.trial div {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) auto;
+  gap: 6px 24px;
+  align-items: center;
+}
+
+.trial dt {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.trial dt small {
+  display: block;
+  color: var(--color-faint);
+  font-size: 0.8125rem;
+}
+
+.trial dd {
+  margin: 0;
+}
+
+.trial-dots {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+
+.trial-count {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.incident-evidence .plain-table {
+  border-top: 0;
+}
+
+.incident-evidence .plain-table thead th {
+  padding-top: 0;
+  vertical-align: bottom;
+}
+
+.incident-evidence .plain-table tbody tr:last-child > * {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* 05 Verification ----------------------------------------------------------- */
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stat-row div {
+  padding: 26px 20px 26px 0;
+}
+
+.stat-row dt {
+  color: var(--color-faint);
+  font-size: 0.875rem;
+}
+
+.stat-row dd {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4.4vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.stat-row dd small {
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.gocker-page .case-section > .container > .terminal {
+  margin-top: clamp(38px, 5vw, 56px);
+}
+
+/* 06 Result ----------------------------------------------------------------- */
+
+.gocker-page .case-result .section-index {
+  margin-bottom: 28px;
+}
+
+.roadmap {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(56px, 7vw, 88px);
+}
+
+.roadmap strong {
+  font-size: 1.0625rem;
+}
+
+.roadmap span {
+  font-size: 0.875rem;
+}
+
+.roadmap .is-planned small,
+.roadmap .is-planned strong {
+  color: var(--color-faint);
+}
+
+/* Responsive ---------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  .choice-list > li {
+    grid-template-columns: 1fr;
+  }
+
+  .trial div {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .trial dd:first-of-type {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .roadmap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .handoff {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-row div {
+    padding: 20px 12px 20px 0;
+  }
+
+  .roadmap {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .terminal pre {
+    font-size: 0.75rem;
+  }
+
+  .terminal figcaption {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .layer-map table {
+    border-spacing: 5px;
+  }
+
+  .layer-map th,
+  .layer-map td {
+    font-size: 0.8125rem;
+  }
+
+  .layer-map td {
+    padding: 8px 10px;
+  }
+
+  .layer-map td small {
+    font-size: 0.75rem;
+  }
+
+  .handoff-result {
+    grid-template-columns: 1fr;
+  }
+
+  .choice-list dl div {
+    grid-template-columns: 1fr;
+  }
+
+  .plain-table th,
+  .plain-table td {
+    padding-right: 10px;
+  }
+}

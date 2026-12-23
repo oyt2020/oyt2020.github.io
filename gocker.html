@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Gocker Case Study | 오용택</title>
+    <meta
+      name="description"
+      content="Docker처럼 이미지를 내려받아 컨테이너를 실행하는 런타임을 Go로 만든 Gocker의 설계 결정, 트러블슈팅과 검증 사례입니다."
+    />
+    <meta name="theme-color" content="#fbfaf7" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Gocker — Container Runtime in Go" />
+    <meta
+      property="og:description"
+      content="runc 위의 컨테이너 실행 계층을 Go로 구현하고, 컨테이너가 끝날 때까지 관리하는 문제를 해결한 개인 프로젝트"
+    />
+    <meta property="og:url" content="https://oyt2020.github.io/gocker.html" />
+    <meta property="og:locale" content="ko_KR" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./gocker.css" />
+    <script src="./script.js" defer></script>
+  </head>
+
+  <body class="case-study-page gocker-page">
+    <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+    <header class="site-header">
+      <nav class="nav container" aria-label="Gocker 상세 페이지 메뉴">
+        <a class="brand" href="./index.html#top" aria-label="오용택 포트폴리오 홈으로 이동">
+          오용택
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="메뉴 열기"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#decisions">Decisions</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#verification">Verification</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="case-hero section" id="top" aria-labelledby="case-title">
+        <div class="container">
+          <a class="back-link" href="./index.html#projects"><span aria-hidden="true">←</span> 포트폴리오 / 프로젝트</a>
+
+          <div class="case-hero-grid">
+            <div class="case-hero-copy">
+              <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>프로젝트 상세 / 02</p>
+              <h1 id="case-title">Gocker</h1>
+              <p class="case-subtitle">Container Runtime in Go</p>
+              <p class="case-lead">
+                Docker처럼 이미지를 내려받아 컨테이너를 실행하는 런타임을 Go로 만들었습니다. 컨테이너가 시작되고
+                끝나는 과정을 이해하기 위해, 격리를 맡는 runc만 그대로 쓰고 그 위의 계층을 구현했습니다.
+              </p>
+
+              <!-- TODO: phase2_daemon을 main에 병합하면 이 페이지의 GitHub 링크를 저장소 첫 화면과 main 기준으로 바꾸세요. -->
+              <div class="case-actions" aria-label="프로젝트 외부 링크">
+                <a class="button button-primary" href="https://github.com/oyt2020/gocker/tree/phase2_daemon" target="_blank" rel="noopener noreferrer">
+                  GitHub repository <span aria-hidden="true">↗</span>
+                </a>
+                <a class="button button-secondary" href="https://cheolsu-dev.tistory.com/category/Go/%ED%86%A0%EC%9D%B4%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8" target="_blank" rel="noopener noreferrer">
+                  개발 회고 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <dl class="case-meta" aria-label="프로젝트 정보">
+              <div><dt>기간</dt><dd>2026.08 — 진행 중</dd></div>
+              <div><dt>팀</dt><dd>개인 프로젝트</dd></div>
+              <div><dt>상태</dt><dd>v0.4.0 · 4단계 중 2단계 완료</dd></div>
+              <div><dt>범위</dt><dd>Image · Lifecycle · Shim</dd></div>
+            </dl>
+          </div>
+
+          <figure class="case-figure case-hero-figure terminal">
+            <pre role="region" tabindex="0" aria-label="백그라운드 컨테이너의 종료 코드가 기록되는 실행 결과"><kbd>$ gocker run -d --name d1-job alpine sh -c 'sleep 1; exit 7'</kbd>
+904a3d39ac62
+
+<kbd>$ gocker ps -a</kbd>
+CONTAINER ID  NAME     STATUS   PID    EXIT CODE  CREATED        COMMAND
+904a3d39ac62  d1-job   RUNNING  78654  -          0 seconds ago  sh -c sleep 1; exit 7
+
+<kbd>$ gocker ps -a</kbd>        <span class="comment"># 컨테이너가 끝난 뒤</span>
+CONTAINER ID  NAME     STATUS   PID    EXIT CODE  CREATED        COMMAND
+904a3d39ac62  d1-job   STOPPED  -      <mark>7</mark>          1 seconds ago  sh -c sleep 1; exit 7</pre>
+            <figcaption><span>FIG 01</span>명령이 끝난 뒤에도 컨테이너의 종료 코드 7이 남습니다. 이 한 칸을 채우는 것이 핵심 문제였습니다.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section section section-tinted" id="overview" aria-labelledby="overview-title">
+        <div class="container">
+          <div class="case-section-heading">
+            <p class="section-index">01 / OVERVIEW</p>
+            <h2 id="overview-title">runc 위의 계층을<br />직접 만들었습니다.</h2>
+            <p>
+              Docker에서 dockerd, containerd, shim이 나눠 맡는 일 가운데 이미지 다운로드부터 실행, 로그, 종료
+              처리까지를 하나의 실행 파일로 구현했습니다.
+            </p>
+          </div>
+
+          <figure class="case-figure layer-map">
+            <table>
+              <caption class="sr-only">계층별로 Docker와 Gocker에서 담당하는 프로그램</caption>
+              <thead>
+                <tr><th scope="col"><span class="sr-only">계층</span></th><th scope="col">Docker</th><th scope="col">Gocker</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">사용자 명령</th><td>docker</td><td class="is-built">gocker<small>직접 구현</small></td></tr>
+                <tr><th scope="row">이미지와 컨테이너 관리</th><td>dockerd, containerd</td><td class="is-built">gocker<small>직접 구현 · 상주 데몬 없음</small></td></tr>
+                <tr><th scope="row">컨테이너별 관리 프로세스</th><td>containerd-shim</td><td class="is-built">gocker shim<small>직접 구현</small></td></tr>
+                <tr><th scope="row">컨테이너 생성</th><td>runc</td><td>runc<small>그대로 사용</small></td></tr>
+                <tr><th scope="row">격리</th><td>Linux kernel</td><td>Linux kernel<small>그대로 사용</small></td></tr>
+              </tbody>
+            </table>
+            <figcaption><span>FIG 02</span>Docker와 비교한 구현 범위</figcaption>
+          </figure>
+
+          <div class="case-summary-grid">
+            <article>
+              <span>이미지</span>
+              <h3>레지스트리에서 직접 다운로드</h3>
+              <p>containerd 없이 공개 레지스트리와 통신합니다. 내려받은 내용은 digest로 검증하고 표준 형식(OCI Image Layout)으로 저장합니다.</p>
+            </article>
+            <article>
+              <span>실행</span>
+              <h3>OCI 번들을 만들어 runc로 실행</h3>
+              <p>이미지 설정과 사용자 옵션을 합쳐 실행 명세(config.json)를 만듭니다. 도중에 실패하면 만든 것을 역순으로 되돌립니다.</p>
+            </article>
+            <article>
+              <span>관리</span>
+              <h3>끝날 때까지 shim이 관리</h3>
+              <p>백그라운드 컨테이너마다 작은 프로세스(shim)를 두어 출력과 종료 코드를 기록하고, 실행 중인 컨테이너에 다시 접속할 수 있게 합니다.</p>
+            </article>
+          </div>
+
+          <div class="case-stack" aria-label="Gocker 핵심 기술">
+            <span>Go</span><span>Linux</span><span>runc</span><span>OCI Runtime Spec</span><span>OCI Image Layout</span>
+            <span>Signal</span><span>PTY</span><span>Unix Socket</span><span>flock</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section section" id="problem" aria-labelledby="problem-title">
+        <div class="container">
+          <div class="case-section-heading">
+            <p class="section-index">02 / PROBLEM</p>
+            <h2 id="problem-title">명령이 끝난 뒤,<br />컨테이너는 누가 돌보는가?</h2>
+            <p>
+              gocker는 명령 하나를 처리하면 끝나는 CLI입니다. 그런데 커널은 종료 코드를 부모 프로세스에게만 알려
+              주기 때문에, 백그라운드 컨테이너가 어떻게 끝났는지 알 방법이 없었습니다.
+            </p>
+          </div>
+
+          <div class="handoff">
+            <article class="handoff-panel">
+              <span>이전</span>
+              <h3>부모가 먼저 사라집니다</h3>
+              <ol class="handoff-steps">
+                <li><strong>gocker run -d <em>종료</em></strong><p>컨테이너 생성을 요청하고 끝납니다.</p></li>
+                <li><strong>runc create <em>종료</em></strong><p>컨테이너 프로세스를 만들고 끝납니다.</p></li>
+                <li class="is-alive"><strong>컨테이너 <em>실행 중</em></strong><p>부모를 잃고 호스트의 PID&nbsp;1에 입양됩니다.</p></li>
+              </ol>
+              <div class="handoff-result"><b>exitCode: null</b><p>종료 코드가 PID&nbsp;1에서 버려집니다.</p></div>
+            </article>
+
+            <article class="handoff-panel is-current">
+              <span>v0.4.0</span>
+              <h3>shim이 부모로 남습니다</h3>
+              <ol class="handoff-steps">
+                <li><strong>gocker run -d <em>종료</em></strong><p>shim을 띄우고 끝납니다.</p></li>
+                <li class="is-alive"><strong>gocker shim <em>끝까지 대기</em></strong><p>runc로 컨테이너를 만들고 부모로 남습니다.</p></li>
+                <li class="is-alive"><strong>컨테이너 <em>실행 중</em></strong><p>shim에 입양되어 실행됩니다.</p></li>
+              </ol>
+              <div class="handoff-result"><b>exitCode: 7</b><p>shim이 종료 코드를 받아 기록합니다.</p></div>
+            </article>
+          </div>
+
+          <p class="mechanism">
+            shim은 runc를 실행하기 전에 자신을 child subreaper로 지정합니다. 그러면 runc가 끝나 고아가 된 컨테이너
+            프로세스가 PID&nbsp;1 대신 shim에 입양되고, shim은 <code>wait4</code>로 종료 코드를 직접 받습니다.
+          </p>
+
+          <h3 class="sub-heading">원인은 하나, 증상은 넷이었습니다.</h3>
+          <table class="plain-table">
+            <thead>
+              <tr><th scope="col">백그라운드 컨테이너에서</th><th scope="col">이전</th><th scope="col">v0.4.0</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">종료 코드</th><td>알 수 없음</td><td class="is-after">기록하고 목록에 표시</td></tr>
+              <tr><th scope="row">가상 터미널</th><td>만들자마자 끊김</td><td class="is-after">끝날 때까지 유지</td></tr>
+              <tr><th scope="row">자동 삭제</th><td>지원하지 않음</td><td class="is-after">끝나면 스스로 삭제</td></tr>
+              <tr><th scope="row">다시 접속하기</th><td>방법이 없음</td><td class="is-after"><code>gocker attach</code></td></tr>
+            </tbody>
+          </table>
+          <p class="section-note">
+            같은 원인을 <a href="https://cheolsu-dev.tistory.com/170" target="_blank" rel="noopener noreferrer">2026년 9월에 처음 발견</a>하고,
+            <a href="https://cheolsu-dev.tistory.com/205" target="_blank" rel="noopener noreferrer">11월에는 알려진 한계</a>로 남겨 두었다가, 12월에 shim을 만들어 해결했습니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="case-section section section-tinted" id="decisions" aria-labelledby="decisions-title">
+        <div class="container">
+          <div class="case-section-heading">
+            <p class="section-index">03 / DECISIONS</p>
+            <h2 id="decisions-title">실패했을 때 무엇이 남는지를<br />기준으로 정했습니다.</h2>
+            <p>
+              선택지가 갈린 36곳의 이유와 감수한 점을 저장소에 기록했습니다. 그중 전체 구조를 결정한 세 가지입니다.
+            </p>
+          </div>
+
+          <ol class="choice-list">
+            <li>
+              <div>
+                <h3>상주 데몬을 둘 것인가?</h3>
+                <p class="choice">두지 않고, 백그라운드 컨테이너마다 shim을 하나씩 둡니다.</p>
+              </div>
+              <dl>
+                <div><dt>이유</dt><dd>데몬 하나가 모두 관리하면, 그 데몬이 죽을 때 모든 컨테이너의 종료 코드와 터미널을 잃습니다. shim은 하나가 죽어도 그 컨테이너에만 영향을 줍니다.</dd></div>
+                <div><dt>감수한 것</dt><dd>컨테이너마다 프로세스가 하나 늘어납니다. 재 보니 메모리는 2.7MB(공유 영역 제외), 백그라운드 실행 시간은 평균 10ms(236 → 246ms) 늘었습니다.</dd></div>
+              </dl>
+            </li>
+            <li>
+              <div>
+                <h3>만들다가 실패하면 무엇이 남아야 하는가?</h3>
+                <p class="choice">기록을 가장 먼저 만들고, 가장 나중에 지웁니다.</p>
+              </div>
+              <dl>
+                <div><dt>이유</dt><dd>어느 단계에서 멈춰도 남은 컨테이너가 목록에 보이고, <code>rm</code>으로 다시 정리할 수 있습니다.</dd></div>
+                <div><dt>감수한 것</dt><dd>정리까지 실패하면 일부만 지워진 컨테이너가 남아, 사용자가 <code>rm</code>을 한 번 더 실행해야 합니다.</dd></div>
+              </dl>
+            </li>
+            <li>
+              <div>
+                <h3>저장된 상태를 믿어도 되는가?</h3>
+                <p class="choice">실행 중인지는 기록이 아니라 runc에 확인합니다.</p>
+              </div>
+              <dl>
+                <div><dt>이유</dt><dd>정전이나 강제 종료 뒤에는 기록만 <code>RUNNING</code>으로 남을 수 있습니다. 반대로 종료를 확인하지 못했다면 <code>STOPPED</code>로 기록하지 않습니다.</dd></div>
+                <div><dt>감수한 것</dt><dd>기록 파일만 보면 실제와 다를 수 있어, 상태는 항상 gocker로 확인해야 합니다.</dd></div>
+              </dl>
+            </li>
+          </ol>
+          <p class="section-note">
+            <a href="https://github.com/oyt2020/gocker/blob/phase2_daemon/docs/decisions.md" target="_blank" rel="noopener noreferrer">설계 결정 36건 전체 보기 <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+      </section>
+
+      <section class="case-section section" id="troubleshooting" aria-labelledby="troubleshooting-title">
+        <div class="container">
+          <div class="case-section-heading">
+            <p class="section-index">04 / TROUBLESHOOTING</p>
+            <h2 id="troubleshooting-title">드러나지 않던 문제를<br />실제 상황을 재현해 찾았습니다.</h2>
+            <p>기존 테스트는 통과했지만, 실제 환경과 실제 이미지에서는 다르게 동작한 두 가지 사례입니다.</p>
+          </div>
+
+          <article class="incident-card">
+            <header class="incident-header">
+              <div><span>INCIDENT 01 / SIGNAL</span><h3>systemd가 세션을 정리하면 컨테이너가 가끔 강제 종료됨</h3></div>
+              <strong>30번 중 5번 → 0번</strong>
+            </header>
+            <div class="incident-flow">
+              <div><span>현상</span><p>shim에 종료 신호를 보내는 테스트는 통과했습니다. 그런데 systemd가 정리하는 상황을 실제로 만들어 보니, 30번 중 5번은 컨테이너가 스스로 정리할 틈 없이 SIGKILL로 끝났습니다.</p></div>
+              <div><span>원인</span><p>systemd는 shim 하나가 아니라 같은 cgroup 전체에 SIGTERM을 보냅니다. 신호를 전하려고 막 실행한 <code>runc kill</code>도 함께 종료될 수 있었습니다.</p></div>
+              <div><span>해결</span><p>shim은 컨테이너의 부모이므로 다른 프로세스를 거칠 필요가 없습니다. 컨테이너에 직접 신호를 보내도록 바꿨습니다.</p></div>
+              <div><span>검증</span><p>같은 상황을 30번 반복해 모두 스스로 정리하고 끝나는 것을 확인하고, 이 상황을 전체 테스트에 추가했습니다.</p></div>
+            </div>
+            <div class="incident-evidence">
+              <dl class="trial">
+                <div>
+                  <dt>수정 전 <small>runc kill로 전달</small></dt>
+                  <dd class="trial-dots" aria-hidden="true">●●●●●●●●●● ●●●●●●●●●● ●●●●●○○○○○</dd>
+                  <dd class="trial-count">스스로 종료 25 / 30</dd>
+                </div>
+                <div>
+                  <dt>수정 후 <small>shim이 직접 전달</small></dt>
+                  <dd class="trial-dots" aria-hidden="true">●●●●●●●●●● ●●●●●●●●●● ●●●●●●●●●●</dd>
+                  <dd class="trial-count">스스로 종료 30 / 30</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="incident-card">
+            <header class="incident-header">
+              <div><span>INCIDENT 02 / ROOTFS</span><h3>이미지가 에러 없이 잘못 풀림</h3></div>
+              <strong>48,765개 항목 대조</strong>
+            </header>
+            <div class="incident-flow">
+              <div><span>현상</span><p>직접 만든 압축 해제 코드로 실제 이미지를 풀자, 에러는 없는데 파일이 빠지거나 권한이 달라졌습니다.</p></div>
+              <div><span>원인</span><p>alpine 하나를 기준으로 만든 코드라 하드링크, 소유자, 특수 권한과 레이어의 삭제 표시를 처리하지 못했습니다. 심볼릭 링크를 거쳐 호스트 파일을 덮어쓸 수도 있었습니다.</p></div>
+              <div><span>해결</span><p>틀리기 쉽고 보안과 직결되는 부분이라, 직접 보완하는 대신 containerd의 archive 라이브러리로 교체했습니다.</p></div>
+              <div><span>검증</span><p>세 이미지를 푼 결과를 containerd와 대조해, 모든 항목의 내용과 권한, 소유자가 같은 것을 확인했습니다.</p></div>
+            </div>
+            <div class="incident-evidence">
+              <table class="plain-table">
+                <caption class="sr-only">이미지별로 containerd와 대조한 결과</caption>
+                <thead>
+                  <tr><th scope="col">이미지</th><th class="numeric" scope="col">대조한 항목</th><th class="numeric" scope="col">수정 전 누락·불일치</th><th class="numeric" scope="col">수정 후 누락·불일치</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">nginx</th><td class="numeric">5,014</td><td class="numeric">32</td><td class="numeric is-after">0</td></tr>
+                  <tr><th scope="row">PostgreSQL</th><td class="numeric">10,469</td><td class="numeric">43</td><td class="numeric is-after">0</td></tr>
+                  <tr><th scope="row">Python</th><td class="numeric">33,282</td><td class="numeric">34</td><td class="numeric is-after">0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section section section-tinted" id="verification" aria-labelledby="verification-title">
+        <div class="container">
+          <div class="case-section-heading">
+            <p class="section-index">05 / VERIFICATION</p>
+            <h2 id="verification-title">동작할 때뿐 아니라<br />깨졌을 때도 확인했습니다.</h2>
+            <p>
+              GCP VM에서 실제 runc와 공개 레지스트리로 모든 명령과 플래그를 실행하고, 장애 상황을 직접 만들어
+              결과를 기록했습니다.
+            </p>
+          </div>
+
+          <dl class="stat-row">
+            <div><dt>모든 명령과 플래그</dt><dd>313<small> / 317</small></dd></div>
+            <div><dt>E2E</dt><dd>119<small> / 119</small></dd></div>
+            <div><dt>실제 공개 이미지</dt><dd>13<small> / 13</small></dd></div>
+            <div><dt>단위 테스트</dt><dd>321<small> 통과</small></dd></div>
+          </dl>
+          <p class="section-note">
+            통과하지 못한 4개 중 실패는 1개입니다. 초기에 containerd로 만든 <code>exec -i</code>가 입력이 끝나도
+            종료되지 않는 문제로, runc 기반으로 옮길 때 고칠 예정입니다. 나머지 3개는 아직 지원하지 않는 사용법을
+            기록한 항목입니다.
+            <a href="https://github.com/oyt2020/gocker/blob/phase2_daemon/docs/phase2-shim-test-report.md" target="_blank" rel="noopener noreferrer">테스트 보고서 보기 <span aria-hidden="true">↗</span></a>
+          </p>
+
+          <figure class="case-figure terminal">
+            <pre role="region" tabindex="0" aria-label="shim을 강제로 종료한 뒤에도 컨테이너가 응답하는 실행 결과"><span class="comment"># shim 세 개를 모두 SIGKILL로 종료한 뒤</span>
+CONTAINER ID  NAME     STATUS   PID     EXIT CODE  CREATED         COMMAND
+98d39e0eb7b2  k-nginx  <mark>RUNNING</mark>  250142  -          18 seconds ago  /docker-entrypoint.sh nginx...
+b01e40911c01  k-redis  <mark>RUNNING</mark>  250324  -          7 seconds ago   docker-entrypoint.sh redis-...
+f9ef9df21a5b  k-pg     <mark>RUNNING</mark>  250212  -          15 seconds ago  docker-entrypoint.sh postgres
+
+nginx HTTP 200
+postgres 42          <span class="comment"># select 40+2</span>
+redis PONG</pre>
+            <figcaption><span>FIG 03</span>관리 프로세스가 강제로 종료돼도 세 서비스는 계속 응답하고, 이후의 stop도 성공합니다. 대신 그 뒤의 출력과 종료 코드는 남지 않습니다.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section section" id="result" aria-labelledby="result-title">
+        <div class="container">
+          <div class="case-result">
+            <div>
+              <p class="section-index">06 / RESULT &amp; NEXT</p>
+              <h2 id="result-title">실행하는 것보다<br />끝까지 책임지는 것이 어려웠습니다.</h2>
+            </div>
+            <div>
+              <p class="lead">컨테이너를 띄우는 것은 runc 명령 두 개면 됐습니다. 어려운 것은 종료 코드와 출력, 신호와 정리를 어떤 상황에서도 빠뜨리지 않는 일이었습니다.</p>
+              <p>프로세스 하나만 보고 고치면 부족했고, 통과한 테스트도 의심해야 했습니다. 신호가 어디까지 전달되는지, 부모가 사라지면 무엇을 잃는지를 직접 재현하고 측정하며 확인했습니다.</p>
+              <div class="case-actions">
+                <a class="button button-primary" href="https://github.com/oyt2020/gocker/tree/phase2_daemon" target="_blank" rel="noopener noreferrer">코드 보기 <span aria-hidden="true">↗</span></a>
+                <a class="button button-secondary" href="./index.html#projects">포트폴리오로 돌아가기 <span aria-hidden="true">←</span></a>
+              </div>
+            </div>
+          </div>
+
+          <ol class="flow roadmap" aria-label="Gocker 개발 단계">
+            <li><small>Phase 1 · 완료</small><strong>containerd로 시작</strong><span>API로 이미지와 컨테이너를 다루는 CLI</span></li>
+            <li><small>Phase 2 · 완료</small><strong>runc 직접 제어</strong><span>이미지 다운로드, 실행, shim까지 (v0.4.0)</span></li>
+            <li class="is-planned"><small>Phase 3 · 예정</small><strong>커널 기능 직접 구성</strong><span>namespace, cgroup, 네트워크</span></li>
+            <li class="is-planned"><small>Phase 4 · 확장 목표</small><strong>Kubernetes 연동</strong><span>CRI로 Pod 실행 (로그는 이미 CRI 형식)</span></li>
+          </ol>
+          <p class="section-note">
+            <strong>현재 한계</strong> 컨테이너는 외부와 통신할 수 없고, 이미지가 지정한 사용자 대신 root로 실행됩니다.
+            <code>exec</code>는 아직 containerd 컨테이너에만 쓸 수 있습니다.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Gocker · 프로젝트 상세</p>
+        <p><span class="status-dot" aria-hidden="true"></span>Personal Project</p>
+        <p>&copy; <span id="current-year">2026</span> 오용택</p>
+      </div>
+    </footer>
+  </body>
+</html>
