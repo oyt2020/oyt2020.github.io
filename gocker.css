@@ -186,12 +186,14 @@
   padding: 0 0 26px 32px;
 }
 
+/* 원은 테두리를 포함해 17px이고, 선은 그 중앙(8.5px)에 온다. 원의 크기를 바꾸면 선의 left와 top도 함께 바꾼다. */
 .handoff-steps li::before {
   position: absolute;
   top: 7px;
   left: 0;
-  width: 13px;
-  height: 13px;
+  box-sizing: border-box;
+  width: 17px;
+  height: 17px;
   border: 2px solid var(--color-border-strong);
   border-radius: 50%;
   background: var(--color-surface);
@@ -200,9 +202,9 @@
 
 .handoff-steps li:not(:last-child)::after {
   position: absolute;
-  top: 24px;
+  top: 28px;
   bottom: -3px;
-  left: 6px;
+  left: 8px;
   width: 1px;
   background: var(--color-border-strong);
   content: "";
