@@ -3,6 +3,13 @@
    색, 글꼴, 간격은 style.css의 변수를 그대로 쓴다.
    ========================================================================== */
 
+/* --font-mono는 웹폰트가 없으면 가변폭인 Noto Sans KR로 넘어가 표의 열이 어긋난다. 터미널에는 고정폭을 먼저 둔다. */
+:root {
+  --font-terminal: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, "Liberation Mono", "Noto Sans KR", monospace;
+  --color-terminal: #1a1a1a;
+  --color-terminal-accent: #9fd3c0;
+}
+
 .project + .project {
   margin-top: clamp(72px, 8vw, 104px);
 }
@@ -19,15 +26,14 @@
   padding: clamp(20px, 3vw, 34px);
   overflow-x: auto;
   color: #cfccc4;
-  background: #1a1a1a;
-  /* --font-mono는 웹폰트가 없으면 가변폭인 Noto Sans KR로 넘어가 표의 열이 어긋난다. 여기서는 고정폭을 먼저 둔다. */
-  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, "Liberation Mono", "Noto Sans KR", monospace;
+  background: var(--color-terminal);
+  font-family: var(--font-terminal);
   font-size: 0.8125rem;
   line-height: 1.8;
 }
 
 .terminal pre:focus-visible {
-  outline-color: #9fd3c0;
+  outline-color: var(--color-terminal-accent);
   outline-offset: -4px;
 }
 
@@ -45,11 +51,12 @@
   margin-inline: -5px;
   padding: 2px 5px;
   border-radius: 3px;
-  color: #1a1a1a;
-  background: #9fd3c0;
+  color: var(--color-terminal);
+  background: var(--color-terminal-accent);
 }
 
-.terminal figcaption {
+.terminal figcaption,
+.runtime-map figcaption {
   align-items: baseline;
   padding: 16px 20px;
   font-family: var(--font-sans);
@@ -59,6 +66,11 @@
 
 .project-figure.terminal figcaption {
   color: var(--color-muted);
+}
+
+/* 캡션의 왼쪽 끝을 그림 내용의 왼쪽 끝에 맞춘다 */
+.gocker-page .case-figure figcaption {
+  padding-inline: clamp(20px, 3vw, 34px);
 }
 
 /* Inline code --------------------------------------------------------------- */
@@ -73,6 +85,170 @@
   background: var(--color-bg-deep);
   font-family: var(--font-mono);
   font-size: 0.88em;
+}
+
+/* FIG 01: 명령 한 줄이 컨테이너가 되기까지 ----------------------------------- */
+
+.runtime-command {
+  margin: 0;
+  padding: 18px clamp(20px, 3vw, 34px);
+  color: #ffffff;
+  background: var(--color-terminal);
+  font-family: var(--font-terminal);
+  font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
+}
+
+.runtime-steps {
+  --gap: clamp(28px, 3.4vw, 44px);
+  --drop: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr);
+  gap: var(--drop) var(--gap);
+  margin: 0;
+  padding: clamp(28px, 3.4vw, 44px) clamp(20px, 3vw, 34px) clamp(14px, 1.6vw, 20px);
+  list-style: none;
+}
+
+.runtime-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.runtime-steps small {
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.runtime-steps strong {
+  margin: 4px 0 8px;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
+.runtime-steps p {
+  margin: 0 0 18px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.runtime-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.runtime-steps code {
+  padding: 3px 7px;
+  border-radius: 3px;
+  background: var(--color-bg-deep);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.runtime-steps .is-built {
+  border-color: var(--color-accent);
+  color: #ffffff;
+  background: var(--color-accent);
+}
+
+.runtime-steps .is-built small,
+.runtime-steps .is-built p {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.runtime-steps .is-built code {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* 단계 사이의 화살표. 테두리 1px만큼 더 밀어야 두 상자 사이의 한가운데에 온다. */
+.runtime-steps li:nth-child(-n + 3)::after {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 1px);
+  width: var(--gap);
+  transform: translateY(-50%);
+  color: var(--color-faint);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-align: center;
+  content: "→";
+}
+
+/* 위쪽 줄은 만드는 과정, 아래쪽 줄은 끝날 때까지의 관리이고, 둘 다 오른쪽의 컨테이너로 모인다 */
+.runtime-steps .is-container {
+  grid-row: 1 / span 2;
+  grid-column: 4;
+  padding: 24px;
+  border-color: var(--color-terminal);
+  color: #ffffff;
+  background: var(--color-terminal);
+  outline: 1px dashed var(--color-terminal-accent);
+  outline-offset: -9px;
+}
+
+.runtime-steps .is-container small {
+  color: var(--color-terminal-accent);
+}
+
+.runtime-steps .is-container strong {
+  font-family: var(--font-terminal);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.runtime-steps .is-container dl {
+  display: grid;
+  gap: 4px;
+  margin: auto 0;
+  font-family: var(--font-terminal);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.runtime-steps .is-container dl div {
+  display: grid;
+  grid-template-columns: 8ch minmax(0, 1fr);
+  gap: 14px;
+}
+
+.runtime-steps .is-container dt {
+  color: #a19d93;
+}
+
+.runtime-steps .is-container dd {
+  margin: 0;
+}
+
+.runtime-steps .is-container p {
+  margin: 0;
+  color: #cfccc4;
+  font-size: 0.8125rem;
+}
+
+.runtime-steps .is-shim {
+  grid-row: 2;
+  grid-column: 1 / span 3;
+}
+
+.runtime-steps .is-shim p {
+  margin: 4px 0 0;
+}
+
+.runtime-steps .is-shim::after {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: calc(100% + 1px);
+  width: var(--gap);
+  height: 2px;
+  background: var(--color-accent);
+  content: "";
 }
 
 /* 01 Overview: 구현 범위 ---------------------------------------------------- */
@@ -549,6 +725,63 @@
 /* Responsive ---------------------------------------------------------------- */
 
 @media (max-width: 980px) {
+  .runtime-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .runtime-steps li:nth-child(3)::after {
+    top: calc(100% + 1px);
+    left: 0;
+    width: 100%;
+    height: var(--drop);
+    transform: none;
+    line-height: var(--drop);
+    content: "↓";
+  }
+
+  .runtime-steps .is-container {
+    display: grid;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 0 clamp(28px, 5vw, 48px);
+    align-items: center;
+  }
+
+  .runtime-steps .is-container small {
+    align-self: end;
+  }
+
+  .runtime-steps .is-container strong {
+    align-self: start;
+    margin-bottom: 0;
+  }
+
+  .runtime-steps .is-container dl,
+  .runtime-steps .is-container p {
+    grid-row: 1 / span 2;
+  }
+
+  .runtime-steps .is-container dl {
+    grid-column: 2;
+  }
+
+  .runtime-steps .is-container p {
+    grid-column: 3;
+  }
+
+  .runtime-steps .is-shim {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+
+  .runtime-steps .is-shim::after {
+    top: calc(-1px - var(--drop));
+    left: calc(50% - 1px);
+    width: 2px;
+    height: var(--drop);
+  }
+
   .choice-list > li {
     grid-template-columns: 1fr;
   }
@@ -568,6 +801,73 @@
 }
 
 @media (max-width: 760px) {
+  .runtime-steps {
+    --drop: 26px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .runtime-steps li {
+    padding: 14px 16px;
+  }
+
+  /* 담당과 결과물을 한 줄에 놓아 높이를 줄인다 */
+  .runtime-steps li:nth-child(-n + 3) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 12px;
+    align-items: center;
+  }
+
+  .runtime-steps li:nth-child(-n + 3) .runtime-items {
+    grid-row: 1;
+    grid-column: 2;
+    justify-content: flex-end;
+    margin: 0;
+  }
+
+  .runtime-steps li:nth-child(-n + 3) strong,
+  .runtime-steps li:nth-child(-n + 3) p {
+    grid-column: 1 / -1;
+  }
+
+  .runtime-steps li:nth-child(-n + 3) strong {
+    margin-bottom: 2px;
+  }
+
+  .runtime-steps li:nth-child(-n + 3) p {
+    margin: 0;
+  }
+
+  .runtime-steps li:nth-child(-n + 3)::after {
+    top: calc(100% + 1px);
+    left: 0;
+    width: 100%;
+    height: var(--drop);
+    transform: none;
+    line-height: var(--drop);
+    content: "↓";
+  }
+
+  .runtime-steps .is-container {
+    display: flex;
+    grid-row: auto;
+    align-items: stretch;
+    padding: 24px;
+  }
+
+  .runtime-steps .is-container small,
+  .runtime-steps .is-container strong {
+    align-self: auto;
+  }
+
+  .runtime-steps .is-container dl {
+    margin: 10px 0 14px;
+  }
+
+  .runtime-steps .is-shim {
+    grid-row: auto;
+  }
+
   .handoff {
     grid-template-columns: 1fr;
   }
@@ -610,6 +910,10 @@
 
   .layer-map td small {
     font-size: 0.75rem;
+  }
+
+  .gocker-page .layer-map figcaption {
+    padding-inline: 14px;
   }
 
   .handoff-result {
