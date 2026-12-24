@@ -907,6 +907,10 @@
   width: 31%;
 }
 
+.key-table wbr {
+  display: none;
+}
+
 .key-table td:nth-child(2) code {
   text-decoration: line-through;
   text-decoration-color: var(--color-faint);
@@ -1464,5 +1468,16 @@
   .plain-table th,
   .plain-table td {
     padding-right: 10px;
+  }
+}
+
+/* 긴 설정 이름이 한 줄에 들어가지 않는 폭. 점 뒤에서 줄을 바꾸고 배경은 글자 폭에 맞춘다. */
+@media (max-width: 390px) {
+  .key-table td[data-label] > code {
+    width: min-content;
+  }
+
+  .key-table wbr {
+    display: inline;
   }
 }
